@@ -22,11 +22,11 @@
         (assets/videos/shanhai/full/<id>.mp4 deployed on Cloudflare Pages CDN)
    -------------------------------------------------------------------------- */
 const SHANHAI_VIDEOS = {
-  'trailer-en':     { youtube: '', bilibili: 'BV12zAuztE78' },
-  'backstage-reel': { youtube: '', bilibili: '' },
-  'mecha-suit-up':  { youtube: '', bilibili: '' },
-  'fox-demo':       { youtube: '', bilibili: '' },
-  'rod-demo':       { youtube: '', bilibili: '' }
+  'trailer-en':     { youtube: 'FsDoqzCeLxw', bilibili: 'BV12zAuztE78' },
+  'backstage-reel': { youtube: 'kLXs45G_q8k', bilibili: '' },
+  'mecha-suit-up':  { youtube: 'nhhUT2F0TcE', bilibili: '' },
+  'fox-demo':       { youtube: 'K53ylSAphAY', bilibili: '' },
+  'rod-demo':       { youtube: 'nOOM13dRV-A', bilibili: '' }
 };
 
 /* Featured full-video cards in PART 03 (order matters) */
