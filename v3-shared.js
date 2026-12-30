@@ -4,7 +4,8 @@
   const body = document.body;
 
   // 幕布开场 —— 只在一次 session 内首个页面播放
-  const playedCurtain = sessionStorage.getItem(STORAGE_KEY);
+  let playedCurtain;
+  try { playedCurtain = sessionStorage.getItem(STORAGE_KEY); } catch (_) {}
   if (playedCurtain) {
     body.classList.add('intro-done', 'intro-ready', 'no-intro');
   } else {
@@ -12,7 +13,7 @@
       setTimeout(()=> body.classList.add('intro-ready'), 80);
       setTimeout(()=>{
         body.classList.add('intro-done');
-        sessionStorage.setItem(STORAGE_KEY, '1');
+        try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (_) {}
       }, 1600);
     });
   }

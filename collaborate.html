@@ -20,8 +20,8 @@
 <meta name="twitter:title" content="合作 Collaborate — 惊喜之夜" />
 <meta name="twitter:description" content="驻场引进、巡演合作、文旅定制、IP 联合开发、国际巡演、品牌联名——七种合作路径。" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/work-shanhai.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="v3-shared.css" />
 <style>
   /* ============================================================
@@ -466,7 +466,18 @@
     .seat-detail { margin-top: 14px; padding: 14px 14px; min-height: 0; }
   }
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 </head>
 <body>
 <div class="grain"></div>

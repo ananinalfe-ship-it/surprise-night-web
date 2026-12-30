@@ -5,138 +5,17 @@
 (function(){
   const body = document.body;
   const T = window.TWEAKS || {};
-  const ENTRY_FLOW_KEY = 'sn-v3-entry-flow-complete';
-
-  /* ========== URL 参数：?reset 清线索 / ?reset-all 清所有进度 ========== */
-  try {
-    const qs = new URLSearchParams(window.location.search);
-    if (qs.has('reset')) {
-      localStorage.removeItem('sn-props');
-    }
-    if (qs.has('reset-all')) {
-      localStorage.removeItem('sn-props');
-      localStorage.removeItem('sn-role');
-      localStorage.removeItem('sn-v3-entry-flow-complete');
-      sessionStorage.removeItem('sn-v3-entry-flow-complete');
-      document.cookie = 'sn-v3-entry-flow-complete=;path=/;max-age=0;SameSite=Lax';
-    }
-  } catch(e){}
-  function cookieHasEntryFlag(){
-    try {
-      return document.cookie.split(';').some((c)=>{
-        const p = c.trim().split('=');
-        return p[0] === ENTRY_FLOW_KEY && p[1] === '1';
-      });
-    } catch(e){ return false; }
-  }
-  function isEntryFlowComplete(){
-    try {
-      if (localStorage.getItem(ENTRY_FLOW_KEY) === '1') return true;
-      if (sessionStorage.getItem(ENTRY_FLOW_KEY) === '1') return true;
-    } catch(e){}
-    if (cookieHasEntryFlag()) return true;
-    /* 已选过身份即视为完成过进站链（避免仅依赖 ENTRY 标记在 600ms 延迟期间丢写） */
-    try {
-      const r = localStorage.getItem('sn-role');
-      if (r === 'guest' || r === 'accomplice') return true;
-    } catch(e){}
-    return false;
-  }
-  function markEntryFlowComplete(){
-    try { localStorage.setItem(ENTRY_FLOW_KEY, '1'); } catch(e){}
-    try { sessionStorage.setItem(ENTRY_FLOW_KEY, '1'); } catch(e){}
-    try {
-      const max = 60 * 60 * 24 * 400;
-      document.cookie = ENTRY_FLOW_KEY + '=1;path=/;max-age=' + max + ';SameSite=Lax';
-    } catch(e){}
-  }
-  function getSavedIdentityRole(){
-    let r;
-    try { r = localStorage.getItem('sn-role'); } catch(e){}
-    if (r === 'guest' || r === 'accomplice') return r;
-    if (T.identityRole === 'guest' || T.identityRole === 'accomplice') return T.identityRole;
-    return 'guest';
-  }
-
-  /* ========== ① 钥匙开门 ========== */
-  function setupKey(){
-    if (isEntryFlowComplete()){
-      body.classList.add('no-key', 'key-done', 'no-intro', 'intro-done', 'intro-ready');
-      body.classList.remove('identity-open');
-      return;
-    }
-    if (!T.keyIntro){ body.classList.add('no-key','key-done'); return maybeShowIdentity(); }
-    const gate = document.getElementById('keyGate');
-    if (!gate) return;
-    const handle = gate.querySelector('.key-gate__handle');
-    const fill = gate.querySelector('.key-gate__fill');
-    const track = gate.querySelector('.key-gate__track');
-    let dragging = false, startX = 0, currentX = 4;
-
-    const onDown = (e)=>{
-      dragging = true;
-      startX = (e.touches? e.touches[0].clientX : e.clientX) - currentX;
-      handle.style.transition = 'none';
-      fill.style.transition = 'none';
-    };
-    const onMove = (e)=>{
-      if (!dragging) return;
-      const x = (e.touches? e.touches[0].clientX : e.clientX) - startX;
-      const max = track.offsetWidth - 60;
-      currentX = Math.max(4, Math.min(max, x));
-      handle.style.transform = `translate(${currentX}px, -50%)`;
-      fill.style.width = (currentX + 30) + 'px';
-      if (currentX >= max - 4){
-        completeKey();
-      }
-    };
-    const onUp = ()=>{
-      if (!dragging) return;
-      dragging = false;
-      const max = track.offsetWidth - 60;
-      if (currentX < max - 4){
-        handle.style.transition = 'transform .5s cubic-bezier(.3,1.4,.5,1)';
-        fill.style.transition = 'width .5s ease';
-        currentX = 4;
-        handle.style.transform = `translate(4px, -50%)`;
-        fill.style.width = '0px';
-      }
-    };
-    handle.addEventListener('mousedown', onDown);
-    handle.addEventListener('touchstart', onDown, {passive:true});
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('touchmove', onMove, {passive:true});
-    window.addEventListener('mouseup', onUp);
-    window.addEventListener('touchend', onUp);
-
-    function completeKey(){
-      dragging = false;
-      body.classList.add('key-done');
-      setTimeout(maybeShowIdentity, 700);
-    }
-  }
-
-  /* ========== ② 身份选择 ========== */
-  function maybeShowIdentity(){
-    if (T.identityRole && T.identityRole !== 'guest'){
-      applyRole(T.identityRole);
-      startMainIntro();
-      return;
-    }
-    body.classList.add('identity-open');
-  }
-  function applyRole(role){
-    const prev = body.getAttribute('data-role') || 'guest';
-    body.setAttribute('data-role', role);
-    T.identityRole = role;
+  function renderRole(role, prev = role){
     persist({identityRole: role});
-    try { localStorage.setItem('sn-role', role); } catch(e){}
     // 更新导航栏身份徽章
     const badge = document.getElementById('roleBadge');
     if (badge){
       badge.style.display = 'inline-flex';
       const label = badge.querySelector('.role-badge__label');
-      if (label) label.textContent = {guest:_t('role.badge.audience','Audience · 观众'), accomplice:_t('role.badge.accomplice','Accomplice · 共谋者')}[role] || _t('role.badge.audience','Audience');
+      if (label) {
+        label.dataset.i18n = role === 'accomplice' ? 'role.badge.accomplice' : 'role.badge.audience';
+        label.textContent = _t(label.dataset.i18n, role === 'accomplice' ? 'Accomplice · 共谋者' : 'Audience · 观众');
+      }
     }
     // 注入/刷新卡片小标签
     injectCardLabels(role);
@@ -155,44 +34,6 @@
     if (prev !== role && document.body.classList.contains('intro-done')){
       flashRoleSwitch(prev, role);
     }
-    markEntryFlowComplete();
-  }
-  // 点击徽章重新选择身份
-  document.addEventListener('click', (e)=>{
-    if (e.target.closest('#roleBadge')){
-      body.classList.add('identity-open');
-    }
-  });
-  document.addEventListener('click', (e)=>{
-    const roleBtn = e.target.closest('[data-role-pick]');
-    if (roleBtn){
-      const role = roleBtn.dataset.rolePick;
-      applyRole(role);
-      body.classList.remove('identity-open');
-      setTimeout(startMainIntro, 600);
-      if (role === 'accomplice'){
-        setTimeout(()=>showUnlock(_t('prop.unlock.accomplice', '共谋者身份已激活 · <em>隐藏剧目已解锁</em>')), 1800);
-      }
-    }
-    if (e.target.closest('[data-role-skip]')){
-      applyRole('guest');
-      body.classList.remove('identity-open');
-      setTimeout(startMainIntro, 600);
-    }
-  });
-
-  function startMainIntro(){
-    /* 进站完成标记在 applyRole 末尾写入，避免身份层 600ms 延迟期间离开页面导致丢标记 */
-    // 触发原 v2 的 curtain / hero 进场
-    if (typeof window.__startV2Intro === 'function'){
-      window.__startV2Intro();
-    } else {
-      body.classList.add('intro-ready');
-      setTimeout(()=>body.classList.add('intro-done'), 1600);
-    }
-    setTimeout(()=>document.querySelector('.act-rail')?.classList.add('is-visible'), 2400);
-    setTimeout(()=>document.querySelector('.sound-btn')?.classList.add('is-visible'), 2800);
-    setTimeout(()=>document.querySelector('.props-counter')?.classList.add('is-visible'), 3200);
   }
 
   /* ========== ③ 追光鼠标 ========== */
@@ -239,8 +80,10 @@
 
   function setupProps(){
     if (!T.easterEggs) return;
-    const saved = localStorage.getItem('sn-props');
-    if (saved) foundProps = new Set(JSON.parse(saved));
+    try {
+      const saved = JSON.parse(localStorage.getItem('sn-props'));
+      if (Array.isArray(saved)) foundProps = new Set(saved);
+    } catch (_) { /* Private browsing or corrupt data: keep progress in memory. */ }
     renderPropsCounter();
 
     PROPS.forEach((p, i)=>{
@@ -274,7 +117,7 @@
   function findProp(p){
     if (foundProps.has(p.id)) return;
     foundProps.add(p.id);
-    localStorage.setItem('sn-props', JSON.stringify([...foundProps]));
+    try { localStorage.setItem('sn-props', JSON.stringify([...foundProps])); } catch (_) {}
     const el = document.querySelector(`.prop[data-prop-id="${p.id}"]`);
     if (el) el.classList.add('is-found');
     setTimeout(()=>el?.remove(), 900);
@@ -584,46 +427,23 @@
     }
   });
 
-  /* ========== 初始化 ========== */
-  document.addEventListener('DOMContentLoaded', ()=>{
-    const resumedHome = isEntryFlowComplete();
-    setupKey();
-    setupProps();
-    setupActRail();
-    setupBannerSpotlight();
-    if (resumedHome){
-      const role = getSavedIdentityRole();
-      applyRole(role);
-      document.querySelector('.act-rail')?.classList.add('is-visible');
-      document.querySelector('#soundBtn')?.classList.add('is-visible');
-      document.querySelector('.props-counter')?.classList.add('is-visible');
+  // The async script tag is after the page content. Catch up if entry
+  // completed while this file was still downloading.
+  setupProps();
+  setupActRail();
+  setupBannerSpotlight();
+  if (T.spotlightMode) body.classList.add('spotlight');
+  if (T.identityRole) renderRole(T.identityRole);
+  if (body.classList.contains('no-key')) {
+    document.querySelector('.act-rail')?.classList.add('is-visible');
+    document.querySelector('#soundBtn')?.classList.add('is-visible');
+    document.querySelector('.props-counter')?.classList.add('is-visible');
+  }
+  document.addEventListener('sn:role', ({ detail: { role, prev } })=>{
+    renderRole(role, prev);
+    if (role === 'accomplice') {
+      setTimeout(()=>showUnlock(_t('prop.unlock.accomplice', '共谋者身份已激活 · <em>隐藏剧目已解锁</em>')), 1800);
     }
-    if (T.spotlightMode) body.classList.add('spotlight');
-    // 如果之前已经选过身份（不是 guest 或明确记忆了），立即显示徽章
-    if (T.identityRole && !resumedHome){
-      body.setAttribute('data-role', T.identityRole);
-      const badge = document.getElementById('roleBadge');
-      if (badge){
-        badge.style.display = 'inline-flex';
-        const label = badge.querySelector('.role-badge__label');
-        if (label) label.textContent = {guest:_t('role.badge.audience','Audience · 观众'), accomplice:_t('role.badge.accomplice','Accomplice · 共谋者')}[T.identityRole] || _t('role.badge.audience','Audience');
-      }
-      // 注入身份专属内容
-      setTimeout(()=>{
-        injectCardLabels(T.identityRole);
-        refreshActLabels(T.identityRole);
-        // 同步 AI 默认角色
-        const defaultRoles = { guest:'agent', accomplice:'director' };
-        const aiRole = defaultRoles[T.identityRole];
-        if (aiRole){
-          currentRole = aiRole;
-          document.querySelectorAll('[data-role-switch]').forEach(b=>{
-            b.classList.toggle('is-active', b.dataset.roleSwitch === aiRole);
-          });
-        }
-      }, 100);
-    }
-    // 语言切换已由 i18n.js 接管
   });
 
   /* ========== 暴露给 Tweaks 面板 ========== */
@@ -637,14 +457,14 @@
     setIdleNudge: (on)=>{ if (!on){ clearTimeout(idleTimer); body.classList.remove('is-idle'); } else resetIdle(); },
     replayKey: ()=>{
       body.classList.remove('key-done');
-      localStorage.removeItem('sn-identity');
+      try { localStorage.removeItem('sn-identity'); } catch (_) {}
       const handle = document.querySelector('.key-gate__handle');
       const fill = document.querySelector('.key-gate__fill');
       if (handle) handle.style.transform = 'translate(4px, -50%)';
       if (fill) fill.style.width = '0';
     },
     resetProps: ()=>{
-      localStorage.removeItem('sn-props');
+      try { localStorage.removeItem('sn-props'); } catch (_) {}
       foundProps.clear();
       location.reload();
     }

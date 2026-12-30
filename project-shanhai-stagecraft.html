@@ -20,10 +20,21 @@
 <meta name="twitter:title" content="舞台与巨偶 Stage & Puppetry — 山海经 · 巨灵之梦" />
 <meta name="twitter:description" content="6 米高 × 10 米宽巨灵、神兽木偶与 3 米机甲，结合机械装置和多媒体舞台；了解项目出品与主创团队。" data-i18n-attr="content:shanhai.meta.stage" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/work-shanhai.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="project-shanhai-sub.css" />
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 </head>
 <body>
 <div class="grain"></div>

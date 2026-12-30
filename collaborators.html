@@ -20,8 +20,8 @@
 <meta name="twitter:title" content="合作艺术家 Our Collaborators — 惊喜之夜" />
 <meta name="twitter:description" content="10 位核心主创 + 80+ 位合作演员。导演、编剧、音乐设计、舞台装置、戏曲大师。" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/collaborators/yuan-ye.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="v3-shared.css" />
 <style>
   /* ======================================================
@@ -577,7 +577,18 @@
     border-bottom-color: var(--accent);
   }
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 </head>
 <body>
 <div class="grain"></div>

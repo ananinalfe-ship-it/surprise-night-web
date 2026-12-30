@@ -20,10 +20,11 @@
 <meta name="twitter:title" content="海底两万里 20,000 Leagues — 惊喜之夜" />
 <meta name="twitter:description" content="凡尔纳经典改编。深海探险沉浸剧场。" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/gallery/submarine-still-01.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-submarine.efd4f60c7de2.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-submarine.efd4f60c7de2.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="v3-shared.css" />
 
+<link rel="preload" as="image" type="image/webp" href="assets/optimized/sub/sub-01-2240.webp" fetchpriority="high" />
 <style>
 /* 身份联动 */
 body[data-role="accomplice"] {
@@ -63,7 +64,7 @@ body[data-role="accomplice"] {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   width: 100%; height: 100%;
   z-index: 1;
-  background-image: url('images/sub-01.webp');
+  background-image: url('assets/optimized/sub/sub-01-2240.webp');
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -784,7 +785,7 @@ body[data-role="accomplice"] {
 }
 .sub-cta::before {
   content: ''; position: absolute; inset: 0; z-index: 0;
-  background-image: url('images/sub-03.webp');
+  background-image: url('assets/optimized/sub/sub-03-1360.webp');
   background-size: cover;
   background-position: center;
   filter: blur(40px) brightness(0.4) saturate(0.8);
@@ -880,7 +881,18 @@ body[data-role="accomplice"] {
   .quotes-grid { grid-template-columns: 1fr; }
 }
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 <!-- Original artwork is loaded ahead of the viewport; failed/disabled JS keeps the old behavior. -->
 <style>
 html.resource-loading [data-defer-bg="element"]:not([data-bg-ready]),
@@ -996,7 +1008,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
       <article class="porthole porthole--1 reveal">
         <div class="porthole__vis">
           <div class="porthole__frame">
-            <div class="porthole__photo" style="background-image: url('images/sub-02.webp')" data-defer-bg="element"></div>
+            <div class="porthole__photo" style="background-image: url('assets/optimized/sub/sub-02-1360.webp')" data-defer-bg="element"></div>
             <div class="porthole__glass"></div>
           </div>
           <div class="porthole__rivets" data-rivets="12"></div>
@@ -1013,7 +1025,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
       <article class="porthole porthole--2 reveal">
         <div class="porthole__vis">
           <div class="porthole__frame">
-            <div class="porthole__photo" style="background-image: url('images/sub-04.webp')" data-defer-bg="element"></div>
+            <div class="porthole__photo" style="background-image: url('assets/optimized/sub/sub-04-1360.webp')" data-defer-bg="element"></div>
             <div class="porthole__glass"></div>
           </div>
           <div class="porthole__rivets" data-rivets="12"></div>
@@ -1030,7 +1042,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
       <article class="porthole porthole--3 reveal">
         <div class="porthole__vis">
           <div class="porthole__frame">
-            <div class="porthole__photo" style="background-image: url('images/sub-03.webp')" data-defer-bg="element"></div>
+            <div class="porthole__photo" style="background-image: url('assets/optimized/sub/sub-03-1360.webp')" data-defer-bg="element"></div>
             <div class="porthole__glass"></div>
           </div>
           <div class="porthole__rivets" data-rivets="12"></div>
@@ -1047,7 +1059,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
       <article class="porthole porthole--4 reveal">
         <div class="porthole__vis">
           <div class="porthole__frame">
-            <div class="porthole__photo" style="background-image: url('images/sub-05.webp'); background-position: center 45%;" data-defer-bg="element"></div>
+            <div class="porthole__photo" style="background-image: url('assets/optimized/sub/sub-05-1360.webp'); background-position: center 45%;" data-defer-bg="element"></div>
             <div class="porthole__glass"></div>
           </div>
           <div class="porthole__rivets" data-rivets="12"></div>
@@ -1328,7 +1340,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
         display:grid; place-items:center;
         background:
           linear-gradient(180deg, rgba(4,8,18,0.35), rgba(4,8,18,0.82)),
-          url('images/sub-01.webp') center 40% / cover no-repeat;
+          url('assets/optimized/sub/sub-01-2240.webp') center 40% / cover no-repeat;
         transition: transform .5s ease, border-color .3s;
       " data-defer-bg="element">
         <div style="width:84px; height:84px; border-radius:50%;

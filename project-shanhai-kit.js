@@ -237,14 +237,24 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
     if (!v.src && v.dataset.src) { v.src = v.dataset.src; }
     const p = v.play(); if (p && p.catch) p.catch(() => {});
   }
+  // A video poster downloads even with preload="none". Wait for the loop wall.
+  function loadLoopPoster(video) {
+    if (!video.poster && video.dataset.poster) video.poster = video.dataset.poster;
+  }
   function observeLoops() {
     if (loopIO) loopIO.disconnect();
     const vids = document.querySelectorAll('#loopGrid video');
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) {
+      vids.forEach(loadLoopPoster);
+      return;
+    }
     loopIO = new IntersectionObserver((entries) => {
       entries.forEach(en => {
         en.target.__visible = en.isIntersecting;
-        if (en.isIntersecting) startLoop(en.target); else en.target.pause();
+        if (en.isIntersecting) {
+          loadLoopPoster(en.target);
+          startLoop(en.target);
+        } else en.target.pause();
       });
     }, { rootMargin: '120px 0px', threshold: 0.15 });
     vids.forEach(v => loopIO.observe(v));
@@ -262,12 +272,32 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
      Renderers
      ========================================================================== */
   function empty(container) { container.appendChild(h('p', { class: 'kit-empty', text: t('shanhai.kit.ui.empty') })); }
+  // The locale and manifest can arrive in either order. Don't start fetching
+  // detached pictures if the dictionary triggers a second render.
+  const thumbnails = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || !target.isConnected || !target.dataset.thumb) continue;
+      thumbnails.unobserve(target);
+      target.src = target.dataset.thumb;
+      delete target.dataset.thumb;
+    }
+  }, {rootMargin:'650px 0px'}) : null;
+  function clearGrid(box) {
+    if (thumbnails) box.querySelectorAll('img[data-thumb]').forEach(el => thumbnails.unobserve(el));
+    box.innerHTML = '';
+    box.removeAttribute('data-loading');
+  }
   function img(src, alt, extra) {
-    return h('img', Object.assign({ src, alt: alt || '', loading: 'lazy', decoding: 'async' }, extra || {}));
+    const el = h('img', Object.assign({ alt: alt || '', loading: 'lazy', decoding: 'async' }, extra || {}));
+    if (thumbnails && src) {
+      el.dataset.thumb = src;
+      thumbnails.observe(el);
+    } else if (src) el.src = src;
+    return el;
   }
 
   function renderStills() {
-    const box = $('stillsGrid'); box.innerHTML = ''; box.removeAttribute('data-loading');
+    const box = $('stillsGrid'); clearGrid(box);
     const list = (M.stills || []).slice(0, 6);
     if (!list.length) return empty(box);
     const items = list.map(s => ({ src: s.src, title: pick(s, 'alt'), cat: t('shanhai.kit.ui.still') }));
@@ -300,14 +330,14 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
   }
 
   function renderFeatured() {
-    const box = $('featuredGrid'); box.innerHTML = ''; box.removeAttribute('data-loading');
+    const box = $('featuredGrid'); clearGrid(box);
     const vids = SHANHAI_FEATURED.map(id => (M.videos || []).find(v => v.id === id)).filter(Boolean);
     if (!vids.length) return empty(box);
     vids.forEach(v => box.appendChild(videoCard(v)));
   }
 
   function renderLoops() {
-    const box = $('loopGrid'); box.innerHTML = ''; box.removeAttribute('data-loading');
+    const box = $('loopGrid'); clearGrid(box);
     const all = M.loops || [];
     setCounts('loopTabs', all, 'group');
     const list = all.filter(l => state.loopFilter === 'all' || l.group === state.loopFilter);
@@ -315,7 +345,7 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
     list.forEach(l => {
       const title = pick(l, 'title');
       const portrait = l.orientation === 'portrait';
-      const v = h('video', { muted: true, loop: true, playsinline: true, preload: 'none', poster: l.poster || null, 'data-src': l.src, 'aria-hidden': 'true', tabindex: '-1', disablepictureinpicture: true });
+      const v = h('video', { muted: true, loop: true, playsinline: true, preload: 'none', 'data-poster': l.poster || null, 'data-src': l.src, 'aria-hidden': 'true', tabindex: '-1', disablepictureinpicture: true });
       v.muted = true; v.defaultMuted = true;
       const attrs = { type: 'button', class: 'kit-media kit-loop' + (portrait ? ' kit-loop--portrait' : '') };
       if (l.opens) { attrs['data-video'] = l.opens; attrs['aria-label'] = t('shanhai.kit.ui.watch') + ': ' + title; }
@@ -330,7 +360,7 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
 
   const CAT_KEYS = ['load-in', 'wings', 'gear', 'puppets', 'rehearsal'];
   function renderPhotos() {
-    const box = $('photoGrid'); box.innerHTML = ''; box.removeAttribute('data-loading');
+    const box = $('photoGrid'); clearGrid(box);
     const all = M.backstage || [];
     setCounts('photoTabs', all, 'category');
     const list = all.filter(p => state.photoFilter === 'all' || p.category === state.photoFilter);
@@ -362,7 +392,7 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
   }
 
   function renderPosters() {
-    const box = $('posterGrid'); box.innerHTML = ''; box.removeAttribute('data-loading');
+    const box = $('posterGrid'); clearGrid(box);
     const list = M.posters || [];
     if (!list.length) return empty(box);
     const items = list.map(p => ({ src: p.preview, hires: p.hires, title: pick(p, 'title'), desc: (p.w && p.h ? p.w + ' × ' + p.h + ' px' : ''), cat: t('shanhai.kit.ui.poster') }));
@@ -412,15 +442,19 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
       return;
     }
     state.bp = Math.max(0, Math.min(n - 1, i));
-    imgEl.src = pages[state.bp].src;
+    if (imgEl.getAttribute('src') !== pages[state.bp].src) imgEl.src = pages[state.bp].src;
     imgEl.alt = t('shanhai.kit.ui.brochurePage', { n: state.bp + 1 });
     $('bpLabel').textContent = t('shanhai.kit.ui.page', { n: state.bp + 1, total: n });
     $('bpPrev').disabled = state.bp === 0;
     $('bpNext').disabled = state.bp === n - 1;
     $('bpZoom').disabled = false;
     renderBpPages(n);
-    if (state.bp + 1 < n) { const p = new Image(); p.src = pages[state.bp + 1].src; }
   }
+  // Wait for the reader to reach the brochure before prefetching its next page.
+  $('bpImg').addEventListener('load', () => {
+    const next = M && M.brochure && M.brochure[state.bp + 1];
+    if (next) { const p = new Image(); p.src = next.src; }
+  });
   $('bpPrev').addEventListener('click', () => bpGo(state.bp - 1));
   $('bpNext').addEventListener('click', () => bpGo(state.bp + 1));
   const bpZoom = (e) => { if (M && (M.brochure || []).length) lbOpen(bpItems(), state.bp, e && e.currentTarget); };
@@ -435,7 +469,7 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
 
   function renderPress() {
     const box = $('pressGrid'); if (!box) return;
-    box.innerHTML = ''; box.removeAttribute('data-loading');
+    clearGrid(box);
     const all = M.press || [];
     setCounts('pressTabs', all, 'stage');
     const list = all.filter(p => state.pressFilter === 'all' || p.stage === state.pressFilter);
@@ -468,7 +502,7 @@ const SHANHAI_MANIFEST_SAMPLE = 'assets/images/shanhai-kit/manifest.sample.json'
   }
 
   function renderAwards() {
-    const box = $('awardGrid'); box.innerHTML = ''; box.removeAttribute('data-loading');
+    const box = $('awardGrid'); clearGrid(box);
     const list = M.awards || [];
     if (!list.length) return empty(box);
     const items = list.map(a => ({ src: a.src, title: pick(a, 'title'), desc: [pick(a, 'issuer'), a.date].filter(Boolean).join(' · '), cat: t('shanhai.kit.ui.award') }));

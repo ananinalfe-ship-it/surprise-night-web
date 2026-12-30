@@ -20,8 +20,8 @@
 <meta name="twitter:title" content="联系 Contact — 惊喜之夜" />
 <meta name="twitter:description" content="商务合作、媒体咨询、巡演对接。24 小时内回复。contact@surprise-night.com" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/work-shanhai.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="v3-shared.css" />
 <style>
   .contact-hero {
@@ -447,7 +447,18 @@
     .tix-label { font-size: 11px; }
   }
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 </head>
 <body>
 <div class="grain"></div>
@@ -479,7 +490,7 @@
       <button data-set-lang="en">EN</button>
     </div>
   </div>
-  <button class="nav__burger" id="navBurger" aria-label="菜单" aria-expanded="false">
+  <button class="nav__burger" id="navBurger" aria-label="菜单" data-i18n-attr="aria-label:nav.burger.aria" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -515,25 +526,25 @@
         </div>
 
         <div class="tix-row">
-          <div class="tix-label"><span>●</span><span data-i18n="contact.form.label.name">姓名 / Name</span></div>
-          <input class="tix-input" name="name" type="text" data-i18n-attr="placeholder:contact.form.ph.name" placeholder="怎么称呼您" required />
+          <label class="tix-label" for="ticket-name"><span aria-hidden="true">●</span><span data-i18n="contact.form.label.name">姓名 / Name</span></label>
+          <input class="tix-input" id="ticket-name" name="name" type="text" data-i18n-attr="placeholder:contact.form.ph.name" placeholder="怎么称呼您" required />
         </div>
         <div class="tix-row">
-          <div class="tix-label"><span>●</span><span data-i18n="contact.form.label.company">机构 / Company</span></div>
-          <input class="tix-input" name="company" type="text" data-i18n-attr="placeholder:contact.form.ph.company" placeholder="Your company or organization" />
+          <label class="tix-label" for="ticket-company"><span aria-hidden="true">●</span><span data-i18n="contact.form.label.company">机构 / Company</span></label>
+          <input class="tix-input" id="ticket-company" name="company" type="text" data-i18n-attr="placeholder:contact.form.ph.company" placeholder="Your company or organization" required />
         </div>
         <div class="tix-row">
-          <div class="tix-label"><span>●</span><span data-i18n="contact.form.label.email">邮箱 / Email</span></div>
-          <input class="tix-input" name="email" type="email" placeholder="name@company.com" required />
+          <label class="tix-label" for="ticket-email"><span aria-hidden="true">●</span><span data-i18n="contact.form.label.email">邮箱 / Email</span></label>
+          <input class="tix-input" id="ticket-email" name="email" type="email" placeholder="name@company.com" required />
         </div>
         <div class="tix-row">
-          <div class="tix-label"><span>●</span><span data-i18n="contact.form.label.phone">电话 / Phone</span></div>
-          <input class="tix-input" name="phone" type="tel" data-i18n-attr="placeholder:contact.form.ph.phone" placeholder="可选" />
+          <label class="tix-label" for="ticket-phone"><span aria-hidden="true">○</span><span data-i18n="contact.form.label.phone">电话 / Phone</span></label>
+          <input class="tix-input" id="ticket-phone" name="phone" type="tel" data-i18n-attr="placeholder:contact.form.ph.phone" placeholder="可选" />
         </div>
 
         <div class="tix-row">
-          <div class="tix-label"><span>●</span><span data-i18n="contact.form.label.type">合作类型 / Type</span></div>
-          <select class="tix-select" name="type" required>
+          <label class="tix-label" for="ticket-type"><span aria-hidden="true">●</span><span data-i18n="contact.form.label.type">合作类型 / Type</span></label>
+          <select class="tix-select" id="ticket-type" name="type" required>
             <option value="" selected disabled data-i18n="contact.form.opt.select">选择一种合作类型</option>
             <option value="现成项目引进" data-i18n="contact.form.opt.p1">A-3 · 现成项目引进</option>
             <option value="驻场演艺合作" data-i18n="contact.form.opt.p2">A-4 · 驻场演艺合作</option>
@@ -547,8 +558,8 @@
         </div>
 
         <div class="tix-row tix-row--stack">
-          <div class="tix-label"><span>●</span><span data-i18n="contact.form.label.notes">需求说明 / Notes</span></div>
-          <textarea class="tix-textarea" name="notes" data-i18n-attr="placeholder:contact.form.ph.notes" placeholder="简述您的需求、时间窗口与预算范围。Whatever context helps us help you."></textarea>
+          <label class="tix-label" for="ticket-notes"><span aria-hidden="true">○</span><span data-i18n="contact.form.label.notes">需求说明 / Notes</span></label>
+          <textarea class="tix-textarea" id="ticket-notes" name="notes" data-i18n-attr="placeholder:contact.form.ph.notes" placeholder="简述您的需求、时间窗口与预算范围。Whatever context helps us help you."></textarea>
         </div>
 
         <div class="ticket-form__foot">
@@ -691,6 +702,7 @@
     const fd = new FormData(form);
     const submitBtn = form.querySelector('.ticket-form__submit');
 
+    const english = document.documentElement.lang === 'en';
     const payload = {
       name: (fd.get('name') || '').trim(),
       organization: (fd.get('company') || '').trim(),
@@ -703,15 +715,24 @@
       message: (fd.get('notes') || '').trim(),
     };
 
-    // 前端基础校验
-    if (!payload.name || !payload.organization || !payload.email || !payload.partnership_type) {
-      alert('请填写姓名、机构、邮箱和合作类型。');
+    // Match the required fields and e-mail check in functions/api/contact.js.
+    const missing = Array.from(form.querySelectorAll('[required]')).find(field => !field.value.trim());
+    if (missing) {
+      alert(english ? 'Please enter your name, organization and email, and select a partnership type.'
+                    : '请填写姓名、机构、邮箱，并选择合作类型。');
+      missing.focus();
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      alert(english ? 'Please enter a valid email address.' : '请输入有效的邮箱地址。');
+      form.elements.email.focus();
+      return;
+    }
+    const displayType = typeSelect.selectedOptions[0].textContent.trim();
 
     const origText = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = '提交中 · Sending…';
+    submitBtn.textContent = english ? 'Sending…' : '提交中…';
 
     try {
       const resp = await fetch('/api/contact', {
@@ -725,7 +746,7 @@
         // 成功 → 弹票根
         document.getElementById('stubName').textContent = payload.name || '访客';
         document.getElementById('stubCompany').textContent = payload.organization || '—';
-        document.getElementById('stubType').textContent = payload.partnership_type || '未指定';
+        document.getElementById('stubType').textContent = displayType;
         document.getElementById('stubSeat').textContent =
           `${seatSection.textContent} · Row ${seatRow.textContent} · ${seatNum.textContent}`;
         document.getElementById('stubSerial').textContent = serial;
@@ -741,11 +762,12 @@
         // 成功后可清空表单（可选）
         form.reset();
       } else {
-        const msg = (data && data.error) ? data.error : 'unknown';
-        alert('提交失败：' + msg + '\n请稍后重试，或直接邮件 contact@surprise-night.com。');
+        alert(english ? 'We could not submit your request. Please try again later or email contact@surprise-night.com.'
+                      : '提交失败，请稍后重试，或直接邮件联系 contact@surprise-night.com。');
       }
     } catch (err) {
-      alert('网络似乎不太稳定，请稍后重试，或直接邮件 contact@surprise-night.com。');
+      alert(english ? 'We could not confirm delivery. Please check your connection or email contact@surprise-night.com.'
+                    : '网络异常，暂时无法确认是否送达。请检查网络，或直接邮件联系 contact@surprise-night.com。');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = origText;

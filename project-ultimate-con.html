@@ -20,8 +20,8 @@
 <meta name="twitter:title" content="终极骗局 3.0 Liar Game — 惊喜之夜" />
 <meta name="twitter:description" content="首部沉浸式互动游戏戏剧。180 分钟、135 人规模、47 个分支、3 个结局。你不是观众，你是玩家。" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/work-ultimate-con.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="v3-shared.css" />
 <style>
   :root { --red-deep: #8a1a2b; }
@@ -1170,7 +1170,18 @@
     margin: 0 auto 40px; line-height: 1.8; position: relative;
   }
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 <!-- Original artwork is loaded ahead of the viewport; failed/disabled JS keeps the old behavior. -->
 <style>
 html.resource-loading [data-defer-bg="element"]:not([data-bg-ready]),
@@ -1563,18 +1574,18 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
       <h2 class="strip__h" data-i18n="show.ultimate.strip.h" data-i18n-html="true">现场，<em>而非回忆</em></h2>
     </div>
     <div class="strip__rail">
-      <div class="strip__frame" data-num="FRAME 01" data-cap="红蓝双靶 · 欺诈行动现场"><img src="images/uc-01.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 02" data-cap="筹码箱 · 赌局开始前"><img src="images/uc-02.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 03" data-cap="剧场全景 · 大悦城站"><img src="images/uc-03.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 04" data-cap="圆桌 · 嫌疑人与观众"><img src="images/uc-04.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 05" data-cap="舞台开场 · 南通大剧院"><img src="images/uc-05.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 06" data-cap="红灯下的圆桌 · 众人起立"><img src="images/uc-06.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 07" data-cap="谢幕 · 全员归位"><img src="images/uc-07.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 08" data-cap="质询 · 演员对戏"><img src="images/uc-08.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 09" data-cap="全场 · 聚光灯下"><img src="images/uc-09.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 10" data-cap="最后一幕 · 人质与枪"><img src="images/uc-10.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 11" data-cap="审问 · 谁在说谎"><img src="images/uc-11.webp" alt="" loading="lazy" decoding="async"/></div>
-      <div class="strip__frame" data-num="FRAME 12" data-cap="执行官 · 发牌时刻"><img src="images/uc-12.webp" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 01" data-cap="红蓝双靶 · 欺诈行动现场"><img src="images/uc-01.webp" srcset="assets/optimized/sub/uc-01-960.webp 960w, images/uc-01.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 02" data-cap="筹码箱 · 赌局开始前"><img src="images/uc-02.webp" srcset="assets/optimized/sub/uc-02-960.webp 960w, images/uc-02.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 03" data-cap="剧场全景 · 大悦城站"><img src="images/uc-03.webp" srcset="assets/optimized/sub/uc-03-960.webp 960w, images/uc-03.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 04" data-cap="圆桌 · 嫌疑人与观众"><img src="images/uc-04.webp" srcset="assets/optimized/sub/uc-04-960.webp 960w, images/uc-04.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 05" data-cap="舞台开场 · 南通大剧院"><img src="images/uc-05.webp" srcset="assets/optimized/sub/uc-05-960.webp 960w, images/uc-05.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 06" data-cap="红灯下的圆桌 · 众人起立"><img src="images/uc-06.webp" srcset="assets/optimized/sub/uc-06-960.webp 960w, images/uc-06.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 07" data-cap="谢幕 · 全员归位"><img src="images/uc-07.webp" srcset="assets/optimized/sub/uc-07-960.webp 960w, images/uc-07.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 08" data-cap="质询 · 演员对戏"><img src="images/uc-08.webp" srcset="assets/optimized/sub/uc-08-960.webp 960w, images/uc-08.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 09" data-cap="全场 · 聚光灯下"><img src="images/uc-09.webp" srcset="assets/optimized/sub/uc-09-960.webp 960w, images/uc-09.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 10" data-cap="最后一幕 · 人质与枪"><img src="images/uc-10.webp" srcset="assets/optimized/sub/uc-10-960.webp 960w, images/uc-10.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 11" data-cap="审问 · 谁在说谎"><img src="images/uc-11.webp" srcset="assets/optimized/sub/uc-11-960.webp 960w, images/uc-11.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
+      <div class="strip__frame" data-num="FRAME 12" data-cap="执行官 · 发牌时刻"><img src="images/uc-12.webp" srcset="assets/optimized/sub/uc-12-960.webp 960w, images/uc-12.webp 1400w" sizes="(max-width: 778px) 280px, (max-width: 1278px) 36vw, 460px" alt="" loading="lazy" decoding="async"/></div>
     </div>
   </section>
 

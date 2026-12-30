@@ -133,6 +133,7 @@
   "act.press": "III · 回响",
   "act.caps": "IV · 合作",
   "act.manifesto": "V · 宣言",
+  "act.cta": "VI · 落幕",
   "idle.label": "Intermission · 间歇",
   "idle.text": "观众请继续。<br>演出尚未结束。",
   "idle.hint": "Move · 移动以继续",

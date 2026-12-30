@@ -53,6 +53,13 @@
     const last = path.split('/').pop();
     const dot = last.lastIndexOf('.');
     if (dot > -1 && !/^html?$/i.test(last.slice(dot + 1))) return null; // .pdf/.zip/.jpg/.mp4…
+    // Use the final Pages URL, avoiding one redirect per navigation.
+    // Keep .html for local files and development servers.
+    if (/^(www\.)?surprise-night\.com$/.test(location.hostname) && /^\/[^/]+\.html$/.test(path)) {
+      url.pathname = path.replace(/(?:^|\/)index\.html$/, '/').replace(/\.html$/, '');
+      url.searchParams.set('lang', lang);
+      return url.pathname + url.search + url.hash;
+    }
     if (url.searchParams.get('lang') === lang) return null; // 已正确，无需改动
     // 在原始字符串上替换，保留相对路径写法
     const hashAt = href.indexOf('#');
@@ -82,7 +89,7 @@
 
   async function loadDict(lang) {
     try {
-      const res = await fetch(localesBase() + lang + '.json', { cache: 'no-cache' });
+      const res = await fetch(localesBase() + lang + '.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
     } catch (err) {
@@ -98,9 +105,9 @@
       const val = dict[key];
       if (val == null) return;
       if (el.hasAttribute('data-i18n-html')) {
-        el.innerHTML = val;
+        if (el.innerHTML !== val) el.innerHTML = val;
       } else {
-        el.textContent = val;
+        if (el.textContent !== val) el.textContent = val;
       }
     });
     // 属性替换（如 placeholder, aria-label, title）
@@ -210,7 +217,6 @@
   (async () => {
     dict = await loadDict(currentLang);
     window.__i18n = { lang: currentLang, dict, apply: () => apply(dict), setLang, localizeLinks: (root) => localizeLinks(currentLang, root) };
-    apply(dict);
     onReady(() => {
       apply(dict);
       updateLangButtons(currentLang);

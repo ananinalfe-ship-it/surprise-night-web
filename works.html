@@ -20,8 +20,8 @@
 <meta name="twitter:title" content="作品 Works — 惊喜之夜" />
 <meta name="twitter:description" content="7 部当代主推作品 + 9 部往期档案 · 旗舰制作与沉浸体验并列呈现。" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/works-hero-stage.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 
 <style>
 /* ============================================================
@@ -763,7 +763,18 @@ body[data-view="timeline"] .timeline { display: block; }
   .nav__lang { margin-top: 28px; align-self: flex-start; }
 }
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 <!-- Original artwork is loaded ahead of the viewport; failed/disabled JS keeps the old behavior. -->
 <style>
 html.resource-loading [data-defer-bg="element"]:not([data-bg-ready]),
@@ -877,7 +888,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 
     <!-- ① 山海经·巨灵之梦 · XL flagship -->
     <a href="project-shanhai.html" class="work-card work-card--xl" data-type="stage ip" data-status="live touring" data-year="2026">
-      <div class="work-card__bg" style="background-image:url('assets/images/work-shanhai.webp');" data-defer-bg="element"></div>
+      <div class="work-card__bg" style="background-image:url('assets/optimized/sub/work-shanhai-1920.webp');" data-defer-bg="element"></div>
       <div class="work-card__index">2026</div>
       <div class="work-card__kicker" data-i18n="works.card.shanhai.kicker">Flagship · 年度主推</div>
       <div class="work-card__tags">
@@ -898,7 +909,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 
     <!-- ② 终极骗局 3.0 · lg -->
     <a href="project-ultimate-con.html" class="work-card work-card--lg" data-type="immersive" data-status="live touring" data-year="2022">
-      <div class="work-card__bg" style="background-image:url('assets/images/work-ultimate-con.webp'); background-position: center 70%;" data-defer-bg="element"></div>
+      <div class="work-card__bg" style="background-image:url('assets/optimized/sub/work-ultimate-con-1280.webp'); background-position: center 70%;" data-defer-bg="element"></div>
       <div class="work-card__index">2022</div>
       <div class="work-card__kicker" data-i18n="works.card.ultimate.kicker">Immersive · 博弈式沉浸</div>
       <div class="work-card__tags">
@@ -919,7 +930,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 
     <!-- ③ 聂小倩 · sm（与终极骗局并排） -->
     <a href="project-nie.html" class="work-card work-card--sm" data-type="immersive ip" data-status="live" data-year="2024">
-      <div class="work-card__bg" style="background-image:url('assets/images/work-nie.webp'); background-position: 30% center;" data-defer-bg="element"></div>
+      <div class="work-card__bg" style="background-image:url('assets/optimized/sub/work-nie-1080.webp'); background-position: 30% center;" data-defer-bg="element"></div>
       <div class="work-card__index">2024</div>
       <div class="work-card__kicker" data-i18n="works.card.nie.kicker">沉浸新中式湘剧 · 聊斋改编</div>
       <div class="work-card__tags">
@@ -938,7 +949,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 
     <!-- ④ 妖男夜行录 · md -->
     <a href="project-yaonan.html" class="work-card work-card--md" data-type="immersive" data-status="wip" data-year="2025">
-      <div class="work-card__bg" style="background-image:url('assets/images/work-yaonan.webp');" data-defer-bg="element"></div>
+      <div class="work-card__bg" style="background-image:url('assets/optimized/sub/work-yaonan-1200.webp');" data-defer-bg="element"></div>
       <div class="work-card__index">2025</div>
       <div class="work-card__kicker" data-i18n="works.card.yaonan.kicker">Immersive · 志怪美学</div>
       <div class="work-card__tags">
@@ -958,7 +969,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 
     <!-- ⑤ 数学秀 · md -->
     <a href="project-math.html" class="work-card work-card--md" data-type="stage" data-status="touring" data-year="2025">
-      <div class="work-card__bg" style="background-image:url('assets/images/work-math.webp');" data-defer-bg="element"></div>
+      <div class="work-card__bg" style="background-image:url('assets/optimized/sub/work-math-1200.webp');" data-defer-bg="element"></div>
       <div class="work-card__index">2025</div>
       <div class="work-card__kicker" data-i18n="works.card.math.kicker">Stage · 体验式演出</div>
       <div class="work-card__tags">
@@ -1268,7 +1279,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
   <div class="tail__eyebrow" data-i18n="works.tail.eyebrow">What\'s Next</div>
   <h2 class="tail__title" data-i18n="works.tail.title" data-i18n-html="true">下一部<em> · what comes after.</em></h2>
   <p class="tail__lede" data-i18n="works.tail.lede">我们的剧目工坊常年开放。有合作、投资、IP 或场地资源想聊，欢迎直接联系。</p>
-  <a class="tail__cta" href="index.html#cooperation" data-i18n="works.tail.cta">开启合作</a>
+  <a class="tail__cta" href="collaborate.html" data-i18n="works.tail.cta">开启合作</a>
 </section>
 
 <!-- Speaker notes placeholder -->
@@ -1310,7 +1321,8 @@ function flashRole(){
 // ============================================================
 (function curtain(){
   const key = 'sn-works-intro-shown';
-  const seen = sessionStorage.getItem(key);
+  let seen;
+  try { seen = sessionStorage.getItem(key); } catch (_) {}
   const c = document.getElementById('curtain');
   if (seen){
     c.classList.add('is-gone');
@@ -1318,7 +1330,7 @@ function flashRole(){
   }
   setTimeout(()=>{
     c.classList.add('is-gone');
-    sessionStorage.setItem(key, '1');
+    try { sessionStorage.setItem(key, '1'); } catch (_) {}
   }, 1800);
 })();
 

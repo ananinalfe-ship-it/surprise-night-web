@@ -107,8 +107,8 @@
   .nav__lang { margin-top: 28px; align-self: flex-start; }
 }
 </style>
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 
 <style>
 /* ============================================================
@@ -384,6 +384,12 @@ body::before {
 .ar-group__count {
   font-family: var(--mono); font-size: 12px;
   color: var(--text-3); letter-spacing: 0.1em;
+}
+@media (max-width: 640px) {
+  .ar-group__header { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
+  .ar-group__tag { overflow-wrap: anywhere; }
+  .ar-group__title { grid-column: 1 / -1; grid-row: 2; overflow-wrap: anywhere; }
+  .ar-group__count { align-self: end; }
 }
 
 /* ============================================================
@@ -701,7 +707,7 @@ body.view-v2 .v1-wall { display: none; }
 .site-footer__brand em {
   font-family: var(--serif-en); font-style: italic; color: var(--accent);
 }
-.site-footer__links { display: flex; gap: 28px; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 14px 28px; }
 .site-footer__links a {
   font-family: var(--display); font-size: 11px;
   letter-spacing: 0.22em; text-transform: uppercase;
@@ -748,7 +754,18 @@ body.view-v2 .v1-wall { display: none; }
 .reveal.is-in { opacity: 1; transform: none; }
 
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 </head>
 <body class="view-v1" data-screen-label="Archive">
 
@@ -1171,7 +1188,7 @@ body.view-v2 .v1-wall { display: none; }
 <section class="ar-tail">
   <h2 data-i18n="archive.tail.h" data-i18n-html="true">档案仍在写下去<em> · the archive keeps growing.</em></h2>
   <p data-i18n="archive.tail.p">如果你看完这九部作品仍想聊——无论是合作、版权、场地，还是纯粹的好奇——欢迎直接联系我们。</p>
-  <a class="ar-tail__cta" href="index.html#cooperation" data-i18n="archive.tail.cta">开启合作 →</a>
+  <a class="ar-tail__cta" href="collaborate.html" data-i18n="archive.tail.cta">开启合作 →</a>
 </section>
 
 <!-- ========== Footer ========== -->
@@ -1181,8 +1198,8 @@ body.view-v2 .v1-wall { display: none; }
     <div class="site-footer__links">
       <a href="works.html" data-i18n="footer.links.works">作品</a>
       <a href="project-archive.html" data-i18n="footer.links.archive">档案</a>
-      <a href="index.html#cooperation" data-i18n="footer.links.collab">合作</a>
-      <a href="index.html#about" data-i18n="footer.links.about">关于</a>
+      <a href="collaborate.html" data-i18n="footer.links.collab">合作</a>
+      <a href="about.html" data-i18n="footer.links.about">关于</a>
     </div>
   </div>
 </footer>

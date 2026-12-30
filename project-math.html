@@ -20,8 +20,8 @@
 <meta name="twitter:title" content="数学秀 Math Show — 惊喜之夜" />
 <meta name="twitter:description" content="把抽象变成可感知的动作与光。当公式从黑板上走下来——它们不再是作业，它们是魔术。" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/work-math.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="v3-shared.css" />
 <style>
   .mx-hero {
@@ -507,7 +507,18 @@
     color: white; font-size: 32px; cursor: pointer; }
   .video-modal iframe { width: 100%; height: 100%; border: 0; }
 </style>
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 <!-- Original artwork is loaded ahead of the viewport; failed/disabled JS keeps the old behavior. -->
 <style>
 html.resource-loading [data-defer-bg="element"]:not([data-bg-ready]),
@@ -787,9 +798,9 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
   <section class="mx-media">
     <div class="mx-media__inner reveal">
       <div class="mx-gallery">
-        <div class="mx-gallery__item" data-photo="assets/works/math/stage-01.webp" style="background-image:url('assets/works/math/stage-01.webp')" data-defer-bg="element"></div>
-        <div class="mx-gallery__item" data-photo="assets/works/math/stage-02.webp" style="background-image:url('assets/works/math/stage-02.webp')" data-defer-bg="element"></div>
-        <div class="mx-gallery__item" data-photo="assets/works/math/stage-03.webp" style="background-image:url('assets/works/math/stage-03.webp')" data-defer-bg="element"></div>
+        <div class="mx-gallery__item" data-photo="assets/works/math/stage-01.webp" style="background-image:url('assets/optimized/sub/math-stage-01-1080.webp')" data-defer-bg="element"></div>
+        <div class="mx-gallery__item" data-photo="assets/works/math/stage-02.webp" style="background-image:url('assets/optimized/sub/math-stage-02-1080.webp')" data-defer-bg="element"></div>
+        <div class="mx-gallery__item" data-photo="assets/works/math/stage-03.webp" style="background-image:url('assets/optimized/sub/math-stage-03-1080.webp')" data-defer-bg="element"></div>
       </div>
       <div class="mx-video" data-defer-bg="element">
         <div class="mx-video__play">▶</div>

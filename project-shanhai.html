@@ -22,38 +22,22 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070914'/%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='none' stroke='%23E8B95B' stroke-width='2.5'/%3E%3Cpath d='M32 13L46 32L32 51L18 32Z' fill='%23E8B95B'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23070914'/%3E%3C/svg%3E" />
 <link rel="preload" as="image" href="assets/images/shanhai-kit/hero/keyart.webp" media="(min-width: 721px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/images/shanhai-kit/hero/keyart-mobile.webp" media="(max-width: 720px)" fetchpriority="high" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link href="project-shanhai-kit.css?v=2" rel="stylesheet" />
-<script src="i18n.js"></script>
-<!-- Original artwork is loaded ahead of the viewport; failed/disabled JS keeps the old behavior. -->
-<style>
-html.resource-loading [data-defer-bg="element"]:not([data-bg-ready]),
-html.resource-loading [data-defer-bg="before"]:not([data-bg-ready])::before,
-html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { background-image: none !important; }
-</style>
 <script>
-(function () {
-  var root = document.documentElement;
-  window.__snRestoreMedia = function () {
-    root.classList.remove('resource-loading');
-    function restoreVideos() {
-      document.querySelectorAll('video[data-defer-video]').forEach(function (video) {
-        video.querySelectorAll('source[data-src]').forEach(function (source) { source.src = source.dataset.src; });
-        video.load();
-        var playing = video.play();
-        if (playing) playing.catch(function () {});
-      });
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreVideos, { once: true });
-    else restoreVideos();
-  };
-  if ('IntersectionObserver' in window) root.classList.add('resource-loading');
-  window.__snMediaTimer = setTimeout(window.__snRestoreMedia, 8000);
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
 })();
 </script>
-<script src="assets/loading/resource-loading.7f3690714be7.js" defer onerror="window.__snRestoreMedia()"></script>
-<script src="project-shanhai-kit.js?v=2" defer></script>
+<script async src="i18n.js"></script>
+<script src="project-shanhai-kit.js?v=3" defer></script>
 </head>
 <body class="kit">
 

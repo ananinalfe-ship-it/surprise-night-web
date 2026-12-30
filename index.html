@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title data-i18n="page.title.index">惊喜之夜 v3 — 沉浸式戏剧网站</title>
+<title data-i18n="page.title.index">惊喜之夜 Surprise Night — 中国沉浸式互动游戏戏剧制作公司</title>
 <!-- Open Graph / 分享预览 -->
 <meta name="description" content="中国沉浸式互动游戏戏剧品牌。旗舰作品：山海经·巨灵之梦、终极骗局 3.0、聂小倩。覆盖 30+ 城市、2000+ 场次、累计观众 10 万+。" />
 <meta property="og:type" content="website" />
@@ -30,10 +30,21 @@
 })();
 </script>
 <style>html.no-tweaks .tweaks,html.no-tweaks .tweaks__fab{display:none!important;}</style>
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 
 <script>
 const TWEAKS = /*EDITMODE-BEGIN*/{
@@ -101,6 +112,451 @@ window.TWEAKS = TWEAKS;
   img { max-width: 100%; display: block; }
   ::selection { background: var(--accent); color: white; }
 
+/* ============================================================
+   v3 · 沉浸式戏剧交互层
+   ============================================================ */
+
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-b6f58c34796c4ece86.woff2) format('woff2');unicode-range:U+5319,U+94A5;}
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-0772254953316b6534.woff2) format('woff2');unicode-range:U+62D6;}
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-d5742446b0f817cb72.woff2) format('woff2');unicode-range:U+665A;}
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-405a2abcaf54378d0c.woff2) format('woff2');unicode-range:U+6F14;}
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-721f67557d714fb6c0.woff2) format('woff2');unicode-range:U+4ECA,U+59CB;}
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-d0d36f193fc0908dd0.woff2) format('woff2');unicode-range:U+5373,U+573A,U+5C06;}
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-1563c248b5476b6089.woff2) format('woff2');unicode-range:U+5165,U+51FA,U+52A8,U+5F00;}
+@font-face{font-family:'SN Entry Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/files/gate-c69d8ae7a96ac68678.woff2) format('woff2');unicode-range:U+3002,U+7684;}
+.key-gate {
+  --serif-cn: "SN Entry Serif", "Noto Serif SC", "Songti SC", serif;
+  --display: "Syne", "SN Entry Serif", "Noto Serif SC", serif;
+}
+body:not(.key-done) { font-family: system-ui, sans-serif; }
+html:has(body:not(.intro-done)), html:has(body.identity-open) { overflow-y: hidden; }
+/* Don't load type for the stage hidden behind the door. */
+body:not(.key-done) > :not(.key-gate) {
+  --display: system-ui; --sans: system-ui; --serif-cn: serif;
+  --serif-en: serif; --mono: monospace;
+}
+/* ========== ① 钥匙开门入场 ========== */
+.key-gate {
+  position: fixed; inset: 0; z-index: 600;
+  background: radial-gradient(ellipse at center, #0a0610 0%, #000 80%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 32px; transition: opacity .8s ease;
+}
+body.key-done .key-gate { opacity: 0; pointer-events: none; }
+body.no-key .key-gate { display: none; }
+
+.key-gate__title {
+  font-family: var(--display); font-size: clamp(14px, 1.4vw, 18px);
+  letter-spacing: .4em; color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+}
+.key-gate__sub {
+  font-family: var(--serif-cn); font-size: clamp(22px, 3vw, 36px);
+  color: var(--text); max-width: 600px; text-align: center; line-height: 1.5;
+}
+.key-gate__hint {
+  font-family: var(--display); font-size: 11px; letter-spacing: .3em;
+  color: rgba(255,255,255,0.35); text-transform: uppercase;
+  animation: keyPulse 2s ease-in-out infinite;
+}
+@keyframes keyPulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+.key-gate__track {
+  position: relative;
+  width: clamp(280px, 60vw, 520px); height: 64px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.key-gate__track::before {
+  content: "→ 拖动钥匙 · SLIDE THE KEY"; position: absolute;
+  inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 11px; letter-spacing: .3em;
+  color: rgba(255,255,255,0.3); text-transform: uppercase;
+  pointer-events: none;
+}
+.key-gate__fill {
+  position: absolute; inset: 0 auto 0 0; width: 0;
+  background: linear-gradient(90deg, transparent, rgba(200,120,60,0.5));
+  transition: width 0s;
+}
+.key-gate__handle {
+  position: absolute; left: 0; top: 50%;
+  transform: translate(4px, -50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #d8a060, #8a4a20 80%);
+  box-shadow: 0 0 40px rgba(216,160,96,0.5), inset 0 2px 4px rgba(255,255,255,0.3);
+  cursor: grab; display: flex; align-items: center; justify-content: center;
+  color: #2a1810; font-size: 22px;
+  touch-action: none;
+}
+.key-gate__handle:focus-visible, .role:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.key-gate__handle:active { cursor: grabbing; }
+
+/* ========== ② 身份选择 ========== */
+.identity {
+  position: fixed; inset: 0; z-index: 550;
+  background: rgba(0,0,0,0.92); backdrop-filter: blur(30px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 48px; padding: 40px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .8s ease;
+}
+body.identity-open .identity { opacity: 1; pointer-events: auto; }
+
+.identity__label {
+  font-family: var(--display); font-size: 12px; letter-spacing: .4em;
+  color: var(--accent); text-transform: uppercase;
+}
+.identity__title {
+  font-family: var(--serif-cn); font-size: clamp(32px, 4.5vw, 56px);
+  text-align: center; max-width: 720px; line-height: 1.3;
+  color: var(--text);
+}
+.identity__title em { font-style: italic; font-family: var(--serif-en); color: var(--accent); }
+
+.identity__roles {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 28px; max-width: 780px; width: 100%;
+}
+@media(max-width: 760px){ .identity__roles { grid-template-columns: 1fr; } }
+
+.role {
+  padding: 36px 28px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .4s ease;
+  position: relative; overflow: hidden;
+}
+.role:hover {
+  background: rgba(200,120,60,0.06);
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.role__mark {
+  font-family: var(--display); font-size: 11px; letter-spacing: .3em;
+  color: var(--text-3); text-transform: uppercase; margin-bottom: 24px;
+}
+.role__name {
+  font-family: var(--serif-cn); font-size: 28px; font-weight: 500;
+  margin-bottom: 8px;
+}
+.role__name em {
+  font-family: var(--serif-en); font-style: italic;
+  color: var(--accent); font-size: .6em;
+  display: block; margin-top: 4px; letter-spacing: .04em;
+}
+.role__desc {
+  font-family: var(--serif-cn); font-size: 13px;
+  color: var(--text-2); line-height: 1.7; margin-top: 16px;
+}
+
+.identity__skip {
+  font-family: var(--display); font-size: 11px; letter-spacing: .3em;
+  color: var(--text-3); text-transform: uppercase;
+  padding: 10px 20px; border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: all .3s ease;
+}
+.identity__skip:hover { color: var(--text); border-color: var(--line-strong); }
+
+/* Keep the skip action and both roles reachable on small and landscape screens. */
+.identity { overflow-y: auto; overscroll-behavior: contain; justify-content: safe center; }
+.identity > * { flex-shrink: 0; }
+@media (max-width: 760px), (max-height: 700px) {
+  .identity { padding: 24px clamp(16px, 5vw, 32px); gap: clamp(14px, 3vh, 26px); }
+  .identity__roles { gap: 14px; }
+  .role { padding: 18px 20px; }
+  .role__desc { margin-top: 10px; }
+  .identity__title { font-size: clamp(24px, 6vw, 32px); }
+}
+@media (max-height: 460px) {
+  .key-gate { gap: 12px; overflow-y: auto; justify-content: safe center; }
+}
+@media (max-width: 360px) {
+  .key-gate__title { letter-spacing: .27em; }
+  .key-gate__hint { letter-spacing: .18em; }
+}
+</style>
+<script>document.documentElement.style.setProperty('--accent', TWEAKS.accentColor);</script>
+</head>
+
+<body data-screen-label="Surprise Night v3">
+
+<!-- ① 钥匙入场 -->
+<div class="key-gate" id="keyGate">
+  <div class="key-gate__title" data-i18n="keygate.title">Surprise Night · Est. 2018</div>
+  <div class="key-gate__sub" data-i18n="keygate.sub" data-i18n-html="true">今晚的演出即将开始。<br><em style="font-family:var(--serif-en);color:var(--accent);font-style:italic;">Open the door.</em></div>
+  <div class="key-gate__track">
+    <div class="key-gate__fill"></div>
+    <div class="key-gate__handle" role="button" tabindex="0" aria-labelledby="keyHint">⚷</div>
+  </div>
+  <div id="keyHint" class="key-gate__hint" data-i18n="keygate.hint">DRAG · 拖动钥匙入场</div>
+</div>
+
+<!-- ② 身份选择 -->
+<div class="identity" id="identity">
+  <div class="identity__label" data-i18n="identity.label">Choose your seat</div>
+  <h2 class="identity__title" data-i18n="identity.title" data-i18n-html="true">今晚，你是——<br><em>Who are you tonight?</em></h2>
+  <div class="identity__roles">
+    <div class="role" role="button" tabindex="0" data-role-pick="guest">
+      <div class="role__mark" data-i18n="identity.guest.mark">I · Audience</div>
+      <div class="role__name" data-i18n="identity.guest.name" data-i18n-html="true">观众<em>Quietly watching.</em></div>
+      <div class="role__desc" data-i18n="identity.guest.desc">坐下、看戏、让故事在你眼前展开。经典入戏方式。</div>
+    </div>
+    <div class="role" role="button" tabindex="0" data-role-pick="accomplice">
+      <div class="role__mark" data-i18n="identity.accomplice.mark">II · Accomplice</div>
+      <div class="role__name" data-i18n="identity.accomplice.name" data-i18n-html="true">共谋者<em>You know something others don't.</em></div>
+      <div class="role__desc" data-i18n="identity.accomplice.desc">配色转为深紫，页面隐藏内容显现。你知道的比演员还多。</div>
+    </div>
+  </div>
+  <button class="identity__skip" data-role-skip data-i18n="identity.skip">Skip · 直接进入</button>
+</div>
+
+<!-- Bind the door before parsing the rest of the page. -->
+<script>
+(function(){
+  const body = document.body;
+  const T = window.TWEAKS || {};
+  const ENTRY_FLOW_KEY = 'sn-v3-entry-flow-complete';
+
+  /* ========== URL 参数：?reset 清线索 / ?reset-all 清所有进度 ========== */
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.has('reset')) {
+      localStorage.removeItem('sn-props');
+    }
+    if (qs.has('reset-all')) {
+      localStorage.removeItem('sn-props');
+      localStorage.removeItem('sn-role');
+      localStorage.removeItem('sn-v3-entry-flow-complete');
+      sessionStorage.removeItem('sn-v3-entry-flow-complete');
+      document.cookie = 'sn-v3-entry-flow-complete=;path=/;max-age=0;SameSite=Lax';
+    }
+  } catch(e){}
+  function cookieHasEntryFlag(){
+    try {
+      return document.cookie.split(';').some((c)=>{
+        const p = c.trim().split('=');
+        return p[0] === ENTRY_FLOW_KEY && p[1] === '1';
+      });
+    } catch(e){ return false; }
+  }
+  function isEntryFlowComplete(){
+    try {
+      if (localStorage.getItem(ENTRY_FLOW_KEY) === '1') return true;
+      if (sessionStorage.getItem(ENTRY_FLOW_KEY) === '1') return true;
+    } catch(e){}
+    if (cookieHasEntryFlag()) return true;
+    /* 已选过身份即视为完成过进站链（避免仅依赖 ENTRY 标记在 600ms 延迟期间丢写） */
+    try {
+      const r = localStorage.getItem('sn-role');
+      if (r === 'guest' || r === 'accomplice') return true;
+    } catch(e){}
+    return false;
+  }
+  function markEntryFlowComplete(){
+    try { localStorage.setItem(ENTRY_FLOW_KEY, '1'); } catch(e){}
+    try { sessionStorage.setItem(ENTRY_FLOW_KEY, '1'); } catch(e){}
+    try {
+      const max = 60 * 60 * 24 * 400;
+      document.cookie = ENTRY_FLOW_KEY + '=1;path=/;max-age=' + max + ';SameSite=Lax';
+    } catch(e){}
+  }
+  function getSavedIdentityRole(){
+    let r;
+    try { r = localStorage.getItem('sn-role'); } catch(e){}
+    if (r === 'guest' || r === 'accomplice') return r;
+    if (T.identityRole === 'guest' || T.identityRole === 'accomplice') return T.identityRole;
+    return 'guest';
+  }
+
+  /* ========== ① 钥匙开门 ========== */
+  function preparePoster(){
+    const video = document.querySelector('video[data-poster]');
+    if (video && !video.poster) video.poster = matchMedia('(max-width: 768px)').matches
+      ? 'assets/optimized/home/poster-960.webp' : video.dataset.poster;
+  }
+  function setupKey(){
+    if (resumed){
+      body.classList.add('no-key', 'key-done', 'no-intro', 'intro-done', 'intro-ready');
+      body.classList.remove('identity-open');
+      return;
+    }
+    if (!T.keyIntro){ body.classList.add('no-key','key-done'); return maybeShowIdentity(); }
+    const gate = document.getElementById('keyGate');
+    if (!gate) return;
+    const handle = gate.querySelector('.key-gate__handle');
+    const fill = gate.querySelector('.key-gate__fill');
+    const track = gate.querySelector('.key-gate__track');
+    let dragging = false, startX = 0, currentX = 4;
+
+    const onDown = (e)=>{
+      dragging = true;
+      startX = (e.touches? e.touches[0].clientX : e.clientX) - currentX;
+      handle.style.transition = 'none';
+      fill.style.transition = 'none';
+    };
+    const onMove = (e)=>{
+      if (!dragging) return;
+      const x = (e.touches? e.touches[0].clientX : e.clientX) - startX;
+      const max = track.offsetWidth - 60;
+      currentX = Math.max(4, Math.min(max, x));
+      handle.style.transform = `translate(${currentX}px, -50%)`;
+      fill.style.width = (currentX + 30) + 'px';
+      if (currentX >= max - 4){
+        completeKey();
+      }
+    };
+    const onUp = ()=>{
+      if (!dragging) return;
+      dragging = false;
+      const max = track.offsetWidth - 60;
+      if (currentX < max - 4){
+        handle.style.transition = 'transform .5s cubic-bezier(.3,1.4,.5,1)';
+        fill.style.transition = 'width .5s ease';
+        currentX = 4;
+        handle.style.transform = `translate(4px, -50%)`;
+        fill.style.width = '0px';
+      }
+    };
+    handle.addEventListener('mousedown', onDown);
+    handle.addEventListener('touchstart', onDown, {passive:true});
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchmove', onMove, {passive:true});
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('touchend', onUp);
+
+    window.addEventListener('touchcancel', onUp);
+    handle.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        completeKey();
+      }
+    });
+    function completeKey(){
+      if (body.classList.contains('key-done')) return;
+      dragging = false;
+      body.classList.add('key-done');
+      preparePoster();
+      setTimeout(maybeShowIdentity, 700);
+    }
+  }
+
+  /* ========== ② 身份选择 ========== */
+  function maybeShowIdentity(){
+    if (T.identityRole && T.identityRole !== 'guest'){
+      applyRole(T.identityRole);
+      startMainIntro();
+      return;
+    }
+    body.classList.add('identity-open');
+  }
+
+  // Record the choice immediately. The optional effects bundle may still be in flight.
+  function applyRole(role) {
+    const prev = body.dataset.role || 'guest';
+    body.dataset.role = role;
+    T.identityRole = role;
+    try { localStorage.setItem('sn-role', role); } catch(e){}
+    markEntryFlowComplete();
+    document.dispatchEvent(new CustomEvent('sn:role', { detail: { role, prev } }));
+  }
+  // 点击徽章重新选择身份
+  document.addEventListener('click', (e)=>{
+    if (e.target.closest('#roleBadge')){
+      body.classList.add('identity-open');
+    }
+  });
+  document.addEventListener('click', (e)=>{
+    const roleBtn = e.target.closest('[data-role-pick]');
+    if (roleBtn){
+      const role = roleBtn.dataset.rolePick;
+      applyRole(role);
+      body.classList.remove('identity-open');
+      setTimeout(startMainIntro, 600);
+    }
+    if (e.target.closest('[data-role-skip]')){
+      applyRole('guest');
+      body.classList.remove('identity-open');
+      setTimeout(startMainIntro, 600);
+    }
+  });
+
+  function startMainIntro(){
+    /* 进站完成标记在 applyRole 末尾写入，避免身份层 600ms 延迟期间离开页面导致丢标记 */
+    // 触发原 v2 的 curtain / hero 进场
+    if (typeof window.__startV2Intro === 'function'){
+      window.__startV2Intro();
+    } else {
+      setTimeout(()=>body.classList.add('intro-ready'), 250);
+      setTimeout(()=>body.classList.add('intro-done'), 1600);
+    }
+    setTimeout(()=>document.querySelector('.act-rail')?.classList.add('is-visible'), 2400);
+    setTimeout(()=>document.querySelector('.sound-btn')?.classList.add('is-visible'), 2800);
+    setTimeout(()=>document.querySelector('.props-counter')?.classList.add('is-visible'), 3200);
+  }
+
+  // The gate also works if external scripts or the locale request are stalled.
+  if (document.documentElement.dataset.lang === 'en') {
+    const labels = {"keygate.title":"Surprise Night · Est. 2018","keygate.sub":"Tonight's performance is about to begin.<br><em style=\"font-family:var(--serif-en);color:var(--accent);font-style:italic;\">Open the door.</em>","keygate.hint":"DRAG · Slide the key to enter","identity.label":"Choose your seat","identity.title":"Tonight, you are—<br><em>Who are you tonight?</em>","identity.guest.mark":"I · Audience","identity.guest.name":"Audience<em>Quietly watching.</em>","identity.guest.desc":"Take your seat. Watch. Let the story unfold in front of you. The classic way in.","identity.accomplice.mark":"II · Accomplice","identity.accomplice.name":"Accomplice<em>You know something others don't.</em>","identity.accomplice.desc":"The palette deepens to violet. Hidden content reveals. You know more than the cast.","identity.skip":"Skip · Enter directly"};
+    document.querySelectorAll('#keyGate [data-i18n], #identity [data-i18n]').forEach(el => {
+      const text = labels[el.dataset.i18n];
+      if (text) el.innerHTML = text;
+    });
+  }
+  const door = document.getElementById('keyGate');
+  const chooser = document.getElementById('identity');
+  chooser.addEventListener('keydown', e => {
+    if (e.target.matches('[data-role-pick]') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+  function syncEntryControls() {
+    door.inert = body.classList.contains('key-done');
+    chooser.inert = !body.classList.contains('identity-open');
+    const modal = !door.inert ? door : (!chooser.inert ? chooser : null);
+    if (modal && !modal.contains(document.activeElement) && document.activeElement !== body) {
+      modal.querySelector('[tabindex="0"]').focus({preventScroll:true});
+    }
+  }
+  // Keep keyboard focus on the visible entry level.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const modal = !door.inert ? door : (!chooser.inert ? chooser : null);
+    if (!modal) return;
+    const choices = [...modal.querySelectorAll('button, [tabindex="0"]')];
+    const i = choices.indexOf(document.activeElement);
+    const next = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + choices.length) % choices.length;
+    e.preventDefault();
+    choices[next].focus();
+  });
+  new MutationObserver(syncEntryControls).observe(body, {attributes:true, attributeFilter:['class']});
+  const resumed = isEntryFlowComplete();
+  // A streaming response can reveal the door before the video tag exists.
+  window.__snPreparePoster = preparePoster;
+  setupKey();
+  syncEntryControls();
+  if (resumed) applyRole(getSavedIdentityRole());
+})();
+</script>
+<!-- Reserve artwork until the viewport observer has measured the page. -->
+<style>
+html.resource-loading [data-defer-bg="element"]:not([data-bg-ready]),
+html.resource-loading [data-defer-bg="before"]:not([data-bg-ready])::before,
+html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { background-image: none !important; }
+</style>
+<script>
+(function () {
+  const root = document.documentElement;
+  if ('IntersectionObserver' in window) root.classList.add('resource-loading');
+})();
+</script>
+<style>
   /* ============================================================
      全局噪点 + 光晕
      ============================================================ */
@@ -744,11 +1200,11 @@ window.TWEAKS = TWEAKS;
 
   /* Real imagery from GitHub */
   .card__bg { background-color: #0a0a14; }
-  .card--shanhai .card__bg { background-image: url('assets/images/work-shanhai.webp'); }
-  .card--math .card__bg { background-image: url('assets/images/work-math.webp'); }
-  .card--nie .card__bg { background-image: url('assets/images/work-nie.webp'); background-position: 25% center; }
-  .card--ultimate .card__bg { background-image: url('assets/images/work-ultimate-con.webp'); background-position: center 78%; }
-  .card--yaonan .card__bg { background-image: url('assets/images/work-yaonan.webp'); }
+  .card--shanhai .card__bg { background-image: url('assets/optimized/sub/work-shanhai-1920.webp'); }
+  .card--math .card__bg { background-image: url('assets/optimized/sub/work-math-1200.webp'); }
+  .card--nie .card__bg { background-image: url('assets/optimized/sub/work-nie-1080.webp'); background-position: 25% center; }
+  .card--ultimate .card__bg { background-image: url('assets/optimized/sub/work-ultimate-con-1280.webp'); background-position: center 78%; }
+  .card--yaonan .card__bg { background-image: url('assets/optimized/sub/work-yaonan-1200.webp'); }
 
   /* ============================================================
      Press · 声音
@@ -1283,69 +1739,11 @@ window.TWEAKS = TWEAKS;
   }
 
 </style>
-<link rel="stylesheet" href="v3-immersive.css?v=3cards5">
-
-<!-- Original artwork is loaded ahead of the viewport; failed/disabled JS keeps the old behavior. -->
+<!-- Keep optional overlays out of normal flow until their stylesheet is ready. -->
 <style>
-html.resource-loading [data-defer-bg="element"]:not([data-bg-ready]),
-html.resource-loading [data-defer-bg="before"]:not([data-bg-ready])::before,
-html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { background-image: none !important; }
+html:not(.effects-ready) :is(.spotlight-veil,.prop-modal,.props-counter,.unlock-banner,.act-rail,.act-flash,.act-flash__label,.idle,.role-flash,.role-toast,.secret-panel,.secret-door,.secret-stage,.role-badge,.prop,.role-greeting,.card__flip-face--back) {display:none!important}
 </style>
-<script>
-(function () {
-  var root = document.documentElement;
-  window.__snRestoreMedia = function () {
-    root.classList.remove('resource-loading');
-    function restoreVideos() {
-      document.querySelectorAll('video[data-defer-video]').forEach(function (video) {
-        video.querySelectorAll('source[data-src]').forEach(function (source) { source.src = source.dataset.src; });
-        video.load();
-        var playing = video.play();
-        if (playing) playing.catch(function () {});
-      });
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreVideos, { once: true });
-    else restoreVideos();
-  };
-  if ('IntersectionObserver' in window) root.classList.add('resource-loading');
-  window.__snMediaTimer = setTimeout(window.__snRestoreMedia, 8000);
-})();
-</script>
-<script src="assets/loading/resource-loading.7f3690714be7.js" defer onerror="window.__snRestoreMedia()"></script>
-</head>
-
-<body data-screen-label="Surprise Night v3">
-
-<!-- ① 钥匙入场 -->
-<div class="key-gate" id="keyGate">
-  <div class="key-gate__title" data-i18n="keygate.title">Surprise Night · Est. 2018</div>
-  <div class="key-gate__sub" data-i18n="keygate.sub" data-i18n-html="true">今晚的演出即将开始。<br><em style="font-family:var(--serif-en);color:var(--accent);font-style:italic;">Open the door.</em></div>
-  <div class="key-gate__track">
-    <div class="key-gate__fill"></div>
-    <div class="key-gate__handle">⚷</div>
-  </div>
-  <div class="key-gate__hint" data-i18n="keygate.hint">DRAG · 拖动钥匙入场</div>
-</div>
-
-<!-- ② 身份选择 -->
-<div class="identity" id="identity">
-  <div class="identity__label" data-i18n="identity.label">Choose your seat</div>
-  <h2 class="identity__title" data-i18n="identity.title" data-i18n-html="true">今晚，你是——<br><em>Who are you tonight?</em></h2>
-  <div class="identity__roles">
-    <div class="role" data-role-pick="guest">
-      <div class="role__mark" data-i18n="identity.guest.mark">I · Audience</div>
-      <div class="role__name" data-i18n="identity.guest.name" data-i18n-html="true">观众<em>Quietly watching.</em></div>
-      <div class="role__desc" data-i18n="identity.guest.desc">坐下、看戏、让故事在你眼前展开。经典入戏方式。</div>
-    </div>
-    <div class="role" data-role-pick="accomplice">
-      <div class="role__mark" data-i18n="identity.accomplice.mark">II · Accomplice</div>
-      <div class="role__name" data-i18n="identity.accomplice.name" data-i18n-html="true">共谋者<em>You know something others don't.</em></div>
-      <div class="role__desc" data-i18n="identity.accomplice.desc">配色转为深紫，页面隐藏内容显现。你知道的比演员还多。</div>
-    </div>
-  </div>
-  <button class="identity__skip" data-role-skip data-i18n="identity.skip">Skip · 直接进入</button>
-</div>
-
+<link rel="stylesheet" href="v3-immersive.css?v=entry4" media="print" onload="this.media='all';document.documentElement.classList.add('effects-ready')">
 <!-- ③ 追光层 -->
 <div class="spotlight-veil"></div>
 
@@ -1458,13 +1856,41 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 <main>
 
   <!-- ========== HERO ========== -->
-  <section class="hero" data-screen-label="01 Hero">
+  <section id="hero" class="hero" data-screen-label="01 Hero">
     <div class="hero__bg"></div>
     <video class="hero__video" autoplay muted loop playsinline preload="none" data-defer-video
-      poster="assets/images/hero-home.webp">
+      data-poster="assets/optimized/home/poster-1600.webp">
       <source data-src="assets/videos/hero-bg-mobile.mp4" type="video/mp4" media="(max-width: 768px)">
       <source data-src="assets/videos/hero-bg.mp4" type="video/mp4">
     </video>
+    <script>
+      (function () {
+        const video = document.querySelector('video[data-defer-video]');
+        const state = document.body.classList;
+        if (state.contains('key-done')) window.__snPreparePoster();
+        let visible = !('IntersectionObserver' in window), started = false;
+        function update() {
+          if (!visible || document.hidden || state.contains('identity-open') ||
+              !(state.contains('intro-ready') || state.contains('intro-done'))) {
+            if (started) video.pause();
+            return;
+          }
+          if (!started) {
+            started = true;
+            video.querySelectorAll('source[data-src]').forEach(s => s.src = s.dataset.src);
+            video.load();
+          }
+          if (video.paused) video.play().catch(() => { /* keep the poster */ });
+        }
+        if (!visible) new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          update();
+        }).observe(video);
+        new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
+        document.addEventListener('visibilitychange', update);
+        update();
+      })();
+    </script>
     <noscript><style>video[data-defer-video]{display:none}</style>
 <video class="hero__video" autoplay muted loop playsinline preload="metadata"
       poster="assets/images/hero-home.webp">
@@ -1642,10 +2068,10 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
             </div>
           </div>
           <div class="card__flip-face card__flip-face--back card__flip-face--slideshow">
-            <div class="card__slide" style="background-image: url('images/uc-02.webp')" data-defer-bg="element"></div>
-            <div class="card__slide" style="background-image: url('images/uc-05.webp')" data-defer-bg="element"></div>
-            <div class="card__slide" style="background-image: url('images/uc-08.webp')" data-defer-bg="element"></div>
-            <div class="card__slide" style="background-image: url('images/uc-11.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/uc-02-960.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/uc-05-960.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/uc-08-960.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/uc-11-960.webp')" data-defer-bg="element"></div>
             <div class="card__slide-scrim"></div>
             <span class="card__slide-mark" data-i18n="index.works.ultimate.slideMark">STAGE · 现场实录</span>
             <p class="card__slide-foot" data-i18n="index.works.ultimate.slideFoot" data-i18n-html="true">47 个分支 · <em>没有正确答案</em></p>
@@ -1677,10 +2103,10 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
             </div>
           </div>
           <div class="card__flip-face card__flip-face--back card__flip-face--nie card__flip-face--slideshow">
-            <div class="card__slide" style="background-image: url('assets/works/nie/stage-01.webp')" data-defer-bg="element"></div>
-            <div class="card__slide" style="background-image: url('assets/works/nie/stage-02.webp')" data-defer-bg="element"></div>
-            <div class="card__slide" style="background-image: url('assets/works/nie/stage-04.webp')" data-defer-bg="element"></div>
-            <div class="card__slide" style="background-image: url('assets/works/nie/stage-05.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/nie-stage-01-1080.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/nie-stage-02-1200.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/nie-stage-04-1200.webp')" data-defer-bg="element"></div>
+            <div class="card__slide" style="background-image: url('assets/optimized/sub/nie-stage-05-1200.webp')" data-defer-bg="element"></div>
             <div class="card__slide-scrim"></div>
             <span class="card__slide-mark card__slide-mark--nie" data-i18n="index.works.nie.slideMark">STAGE · 兰若追光</span>
             <p class="card__slide-foot" data-i18n="index.works.nie.slideFoot" data-i18n-html="true">沉浸新中式<em>湘剧</em></p>
@@ -1696,7 +2122,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 
     </div>
   </section>
-  <section class="press" data-screen-label="04 Press">
+  <section id="press" class="press" data-screen-label="04 Press">
     <p class="press__label" data-i18n="index.press.label">Voices · 声音</p>
     <div class="press__marquee" id="pressMarquee">
       <!-- 两份循环 -->
@@ -1758,6 +2184,26 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
   </section>
 
   <!-- ========== PARTNERS ========== -->
+  <script>
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    function revealGallery() {
+      if (!document.body.classList.contains('intro-done')) return;
+      gate.disconnect();
+      const nearby = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.setAttribute('data-bg-ready', '');
+          nearby.unobserve(entry.target);
+        });
+      }, { rootMargin: '320px 0px' });
+      document.querySelectorAll('[data-defer-bg]').forEach(el => nearby.observe(el));
+    }
+    const gate = new MutationObserver(revealGallery);
+    gate.observe(document.body, {attributes:true, attributeFilter:['class']});
+    revealGallery();
+  })();
+  </script>
   <section class="partners" data-screen-label="06 Partners">
     <div class="partners__inner">
       <div class="partners__head">
@@ -1871,7 +2317,8 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
   </div>
 </aside>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js" defer></script><script>
+<script async src="v3-immersive.js?v=entry4"></script>
+<script>
 (function(){
   const body = document.body;
 
@@ -2243,7 +2690,7 @@ html.resource-loading [data-defer-bg="after"]:not([data-bg-ready])::after { back
 
 })();
 </script>
-<script src="v3-immersive.js?v=entryflow3"></script>
+
 
 </body>
 </html>

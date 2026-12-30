@@ -20,10 +20,21 @@
 <meta name="twitter:title" content="演出与观演 Schedule — 山海经 · 巨灵之梦" />
 <meta name="twitter:description" content="90 分钟合家欢木偶奇幻秀，适演千座级剧场，实际容量以场地为准；查看舞台、灯光、团队与运输要求。" data-i18n-attr="content:shanhai.meta.visit" />
 <meta name="twitter:image" content="https://www.surprise-night.com/assets/images/work-shanhai.webp" />
-<link href="assets/fonts/site-common.81ca0fe16c2c.css" rel="stylesheet" />
-<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" />
+<link href="assets/fonts/site-core.45e2e49cb4e5.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="assets/fonts/site-default.fa99fdfead6a.css" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="project-shanhai-sub.css" />
-<script src="i18n.js"></script>
+<script>
+(function(){
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!['en','zh'].includes(lang)) {
+    try { lang = localStorage.getItem('sn-lang'); } catch (_) {}
+  }
+  const root = document.documentElement;
+  root.dataset.lang = lang === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+<script async src="i18n.js"></script>
 </head>
 <body>
 <div class="grain"></div>
