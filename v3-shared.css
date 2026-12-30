@@ -148,8 +148,11 @@ body.no-intro .curtain__logo { display: none; }
 }
 .nav__brand-cn, .nav__brand-en { display: none; }
 
-.nav__links { display: flex; align-items: center; gap: 38px; }
+.nav__links { display: flex; align-items: center; gap: 38px; flex-shrink: 0; }
+/* 宽屏：品牌区至少容纳 252px 的 logo，导航不换行；放不下时切换为下方汉堡菜单 */
+@media (min-width: 1081px) { .nav__brand { min-width: 260px; } }
 .nav__link {
+  white-space: nowrap;
   font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
   font-family: var(--display); font-weight: 500;
   position: relative; padding: 8px 0;
@@ -621,7 +624,7 @@ body.no-intro .curtain__logo { display: none; }
 .nav.nav--open .nav__burger span:nth-child(2) { opacity: 0; }
 .nav.nav--open .nav__burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav__burger { display: flex; }
   .nav__links {
     display: flex !important;

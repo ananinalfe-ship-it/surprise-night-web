@@ -3,3 +3,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/loading/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/videos/shanhai/*
+  Cache-Control: public, max-age=86400

@@ -18,3 +18,7 @@ node_modules/
 # Backup
 *.backup
 *.bak
+
+# local preview-only full-length videos (hosted on YouTube in production)
+assets/videos/shanhai/_full/
+assets/videos/shanhai/full/
