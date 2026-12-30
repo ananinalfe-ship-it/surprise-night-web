@@ -1,0 +1,610 @@
+{
+  "stills": [
+    {
+      "src": "assets/images/shanhai-kit/stills/still-01.webp",
+      "sm": "assets/images/shanhai-kit/stills/still-01-sm.webp",
+      "w": 1600,
+      "h": 1067,
+      "alt_en": "The Colossus head rises with blazing eyes as spotlights cut through the haze; the red mecha puppet and hooded puppeteers stand in the foreground.",
+      "alt_zh": "巨灵头像双眼发光，在追光与烟雾中升起，前景是红色机甲木偶与黑衣操偶师。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/stills/still-02.webp",
+      "sm": "assets/images/shanhai-kit/stills/still-02-sm.webp",
+      "w": 1600,
+      "h": 1067,
+      "alt_en": "The 10-metre Colossus spans the full width of the stage, its giant hands resting on either side as puppeteers perform below.",
+      "alt_zh": "十米巨灵横跨整个舞台，一双巨手分置两侧，操偶师在下方表演。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/stills/still-03.webp",
+      "sm": "assets/images/shanhai-kit/stills/still-03-sm.webp",
+      "w": 1600,
+      "h": 1067,
+      "alt_en": "Bathed in red and gold light, the Colossus looms over the boy hero and the puppet ensemble.",
+      "alt_zh": "红金光影中，巨灵俯视少年主角与木偶群像。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/stills/still-04.webp",
+      "sm": "assets/images/shanhai-kit/stills/still-04-sm.webp",
+      "w": 1600,
+      "h": 1067,
+      "alt_en": "The boy, the white creature, the mecha and their companions gather beneath the Colossus.",
+      "alt_zh": "少年、白色小怪兽、机甲与伙伴们齐聚巨灵脚下。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/stills/still-05.webp",
+      "sm": "assets/images/shanhai-kit/stills/still-05-sm.webp",
+      "w": 1600,
+      "h": 1067,
+      "alt_en": "A mythical cavern realm in violet and blue, built from layered scenery, projection and stage lighting.",
+      "alt_zh": "层叠布景、多媒体投影与舞台灯光营造出紫蓝色的神话洞穴世界。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/stills/still-06.webp",
+      "sm": "assets/images/shanhai-kit/stills/still-06-sm.webp",
+      "w": 1600,
+      "h": 1067,
+      "alt_en": "A shaft of white backlight and haze reveals the glowing companion creature as the boy reaches towards it.",
+      "alt_zh": "逆光与烟雾中，发光的白色伙伴现身，少年伸手相迎。"
+    }
+  ],
+  "backstage": [
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-01.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-01-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "load-in",
+      "alt_en": "The empty stage during load-in, showing the full set of sculpted rock flats.",
+      "alt_zh": "装台阶段的空舞台，雕塑感岩石景片一览无余。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-02.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-02-sm.webp",
+      "w": 1050,
+      "h": 1400,
+      "category": "wings",
+      "alt_en": "View from the wings during a lighting and haze test, with overhead bars glowing magenta and blue.",
+      "alt_zh": "侧台视角下的灯光与烟雾测试，顶部灯杆泛出洋红与蓝光。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-03.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-03-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "wings",
+      "alt_en": "Crew members checking cues by backstage worklight.",
+      "alt_zh": "后台工作灯下，工作人员核对演出提示点。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-04.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-04-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "gear",
+      "alt_en": "Wheeled flight cases backstage beside a giant mecha leg.",
+      "alt_zh": "后台的带轮航空箱与巨型机甲腿部道具。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-05.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-05-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "gear",
+      "alt_en": "Close-up of the front-of-house lighting control console.",
+      "alt_zh": "观众席控制区的灯光控台特写。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-06.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-06-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "gear",
+      "alt_en": "The front-of-house tech desk, looking towards the stage during rehearsal.",
+      "alt_zh": "从观众席技术控制台望向排练中的舞台。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-07.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-07-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "puppets",
+      "alt_en": "A puppeteer in the foreground gives scale to the 10-metre Colossus and the red mecha.",
+      "alt_zh": "前景中的操偶师衬托出十米巨灵与红色机甲的体量。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-08.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-08-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "puppets",
+      "alt_en": "The Colossus spans the stage behind the puppet ensemble, lit by crossing beams.",
+      "alt_zh": "交叉光束下，巨灵横贯舞台，与木偶群像同台。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-09.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-09-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "puppets",
+      "alt_en": "A puppeteer in a stealth costume with the boy puppet backstage.",
+      "alt_zh": "后台身着隐身服的操偶师与少年木偶。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-10.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-10-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "puppets",
+      "alt_en": "A technician assembling a winged puppet backstage.",
+      "alt_zh": "后台技术人员正在组装带翼木偶。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-11.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-11-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "puppets",
+      "alt_en": "The nine-tailed fox puppet on its stand, revealing its internal structure and rigging.",
+      "alt_zh": "架在支架上的九尾狐木偶，可见内部结构与操控装置。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-12.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-12-sm.webp",
+      "w": 934,
+      "h": 1400,
+      "category": "puppets",
+      "alt_en": "Detail of the phoenix puppet and its red-and-blue articulated wings.",
+      "alt_zh": "凤鸟木偶及其红蓝相间的可动翅膀细节。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-13.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-13-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "rehearsal",
+      "alt_en": "The director blocking a scene on stage with the crew.",
+      "alt_zh": "导演在台上与剧组排练走位。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-14.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-14-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "rehearsal",
+      "alt_en": "Cast and puppets blocking a scene against a fiery red backdrop during tech rehearsal.",
+      "alt_zh": "技术合成排练中，演员与木偶在火红背景前走位。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-15.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-15-sm.webp",
+      "w": 934,
+      "h": 1400,
+      "category": "rehearsal",
+      "alt_en": "A stilt puppeteer and the nine-tailed fox in a full-scale daylight test.",
+      "alt_zh": "日光下，高跷操偶师与九尾狐进行实尺寸测试。"
+    },
+    {
+      "src": "assets/images/shanhai-kit/backstage/photo-16.webp",
+      "sm": "assets/images/shanhai-kit/backstage/photo-16-sm.webp",
+      "w": 1400,
+      "h": 934,
+      "category": "rehearsal",
+      "alt_en": "The full company and puppets line up for a curtain-call rehearsal.",
+      "alt_zh": "全体演职人员与木偶进行谢幕排练。"
+    }
+  ],
+  "posters": [
+    {
+      "preview": "assets/images/shanhai-kit/posters/poster-01.webp",
+      "hires": "assets/downloads/shanhai/posters/01_Vertical_Poster_EN_TourEdition_3000x4200.jpg",
+      "w": 1571,
+      "h": 2200,
+      "title_en": "Vertical Poster — Tour Edition",
+      "title_zh": "竖版海报 · 巡演版"
+    },
+    {
+      "preview": "assets/images/shanhai-kit/posters/poster-03.webp",
+      "hires": "assets/downloads/shanhai/posters/03_Horizontal_Poster_16x9_StyleA_CosmicKeyArt_2560x1440.jpg",
+      "w": 2200,
+      "h": 1238,
+      "title_en": "Horizontal Poster 16:9 — Cosmic Key Art",
+      "title_zh": "横版海报 16:9 · 宇宙主视觉"
+    },
+    {
+      "preview": "assets/images/shanhai-kit/posters/poster-04.webp",
+      "hires": "assets/downloads/shanhai/posters/04_Horizontal_Poster_16x9_StyleB_ImperialCrimson_2560x1440.jpg",
+      "w": 2200,
+      "h": 1238,
+      "title_en": "Horizontal Poster 16:9 — Imperial Crimson",
+      "title_zh": "横版海报 16:9 · 帝王绯红"
+    },
+    {
+      "preview": "assets/images/shanhai-kit/posters/poster-06.webp",
+      "hires": "assets/downloads/shanhai/posters/06_Horizontal_Poster_16x9_StyleD_SapphireCinema_2560x1440.jpg",
+      "w": 2200,
+      "h": 1238,
+      "title_en": "Horizontal Poster 16:9 — Sapphire Cinema",
+      "title_zh": "横版海报 16:9 · 蓝宝石影院"
+    },
+    {
+      "preview": "assets/images/shanhai-kit/posters/poster-08.webp",
+      "hires": "assets/downloads/shanhai/posters/08_Banner_2x1_PresenterPress_2000x1000.jpg",
+      "w": 2000,
+      "h": 1000,
+      "title_en": "Presenter & Press Banner 2:1",
+      "title_zh": "演出商与媒体横幅 2:1"
+    },
+    {
+      "preview": "assets/images/shanhai-kit/posters/poster-09.webp",
+      "hires": "assets/downloads/shanhai/posters/09_Banner_3x1_KeyArtSocial_1500x500.jpg",
+      "w": 1500,
+      "h": 500,
+      "title_en": "Social Banner 3:1 — Key Art",
+      "title_zh": "社交媒体横幅 3:1 · 主视觉版"
+    }
+  ],
+  "brochure": [
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-01.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-02.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-03.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-04.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-05.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-06.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-07.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-08.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-09.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-10.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-11.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-12.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-13.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-14.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-15.webp",
+      "w": 1200,
+      "h": 1698
+    },
+    {
+      "src": "assets/images/shanhai-kit/brochure/page-16.webp",
+      "w": 1200,
+      "h": 1698
+    }
+  ],
+  "awards": [
+    {
+      "src": "assets/images/shanhai-kit/awards/award-01.webp",
+      "w": 1024,
+      "h": 709,
+      "title_en": "Selected Production, 2026 Zijin Culture & Art Festival Showcase",
+      "title_zh": "入选2026紫金文化艺术节会演剧目",
+      "issuer_en": "Publicity Department of the CPC Jiangsu Provincial Committee; Jiangsu Provincial Department of Culture and Tourism; Jiangsu Federation of Literary and Art Circles",
+      "issuer_zh": "中共江苏省委宣传部、江苏省文化和旅游厅、江苏省文学艺术界联合会",
+      "date": "2026-10"
+    },
+    {
+      "src": "assets/images/shanhai-kit/awards/award-02.webp",
+      "w": 1024,
+      "h": 768,
+      "title_en": "Selected Production, Jiangsu Provincial Stage Art New Talent & New Works Showcase",
+      "title_zh": "入选全省舞台艺术新人新作展演",
+      "issuer_en": "Jiangsu Provincial Department of Culture and Tourism (awarded to Yangzhou Puppet Research Institute)",
+      "issuer_zh": "江苏省文化和旅游厅（授予扬州市木偶研究所）",
+      "date": "2026-09"
+    }
+  ],
+  "loops": [
+    {
+      "src": "assets/videos/shanhai/loop-01.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-01.webp",
+      "orientation": "landscape",
+      "group": "puppets",
+      "title_en": "The 10-metre Colossus on stage",
+      "title_zh": "十米巨灵登台",
+      "opens": "backstage-reel"
+    },
+    {
+      "src": "assets/videos/shanhai/loop-02.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-02.webp",
+      "orientation": "portrait",
+      "group": "puppets",
+      "title_en": "Luminous winged puppet entrance",
+      "title_zh": "发光巨翼木偶入场",
+      "opens": "backstage-reel"
+    },
+    {
+      "src": "assets/videos/shanhai/loop-03.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-03.webp",
+      "orientation": "portrait",
+      "group": "puppets",
+      "title_en": "Phoenix wings in motion",
+      "title_zh": "凤鸟振翅",
+      "opens": "backstage-reel"
+    },
+    {
+      "src": "assets/videos/shanhai/loop-04.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-04.webp",
+      "orientation": "portrait",
+      "group": "craft",
+      "title_en": "Mecha LED eyes & smoke test",
+      "title_zh": "机甲 LED 眼与烟雾特效测试",
+      "opens": "mecha-suit-up"
+    },
+    {
+      "src": "assets/videos/shanhai/loop-05.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-05.webp",
+      "orientation": "portrait",
+      "group": "puppets",
+      "title_en": "Stilt puppeteer & nine-tailed fox",
+      "title_zh": "高跷操偶师与九尾狐",
+      "opens": "fox-demo"
+    },
+    {
+      "src": "assets/videos/shanhai/loop-06.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-06.webp",
+      "orientation": "landscape",
+      "group": "tech",
+      "title_en": "Load-in timelapse",
+      "title_zh": "装台延时摄影",
+      "opens": "backstage-reel"
+    },
+    {
+      "src": "assets/videos/shanhai/loop-07.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-07.webp",
+      "orientation": "landscape",
+      "group": "tech",
+      "title_en": "Tech rehearsal finale",
+      "title_zh": "技术合成排练 · 终场",
+      "opens": "backstage-reel"
+    },
+    {
+      "src": "assets/videos/shanhai/loop-08.mp4",
+      "poster": "assets/images/shanhai-kit/video-posters/loop-08.webp",
+      "orientation": "landscape",
+      "group": "craft",
+      "title_en": "Traditional rod puppetry",
+      "title_zh": "传统杖头木偶表演",
+      "opens": "rod-demo"
+    }
+  ],
+  "videos": [
+    {
+      "id": "trailer-en",
+      "title_en": "Official Trailer (English)",
+      "title_zh": "官方宣传片（英文版）",
+      "duration": "3:06",
+      "orientation": "landscape",
+      "poster": "assets/images/shanhai-kit/video-posters/trailer-en.webp",
+      "local": "assets/videos/shanhai/_full/trailer-en.mp4?v=2"
+    },
+    {
+      "id": "backstage-reel",
+      "title_en": "Backstage Reel: Load-in to Tech Rehearsal",
+      "title_zh": "幕后花絮：从装台到技术合成",
+      "duration": "3:28",
+      "orientation": "landscape",
+      "poster": "assets/images/shanhai-kit/video-posters/backstage-reel.webp",
+      "local": "assets/videos/shanhai/_full/backstage-reel.mp4?v=2"
+    },
+    {
+      "id": "mecha-suit-up",
+      "title_en": "Wearable Mecha: Backstage Suit-Up",
+      "title_zh": "可穿戴机甲：后台穿戴全过程",
+      "duration": "5:55",
+      "orientation": "portrait",
+      "poster": "assets/images/shanhai-kit/video-posters/mecha-suit-up.webp",
+      "local": "assets/videos/shanhai/_full/mecha-suit-up.mp4?v=2"
+    },
+    {
+      "id": "fox-demo",
+      "title_en": "Nine-Tailed Fox: Puppeteer Demo",
+      "title_zh": "九尾狐：操偶师近距离演示",
+      "duration": "1:45",
+      "orientation": "landscape",
+      "poster": "assets/images/shanhai-kit/video-posters/fox-demo.webp?v=2",
+      "local": "assets/videos/shanhai/_full/fox-demo.mp4?v=2"
+    },
+    {
+      "id": "rod-demo",
+      "title_en": "Traditional Rod Puppet: Puppeteer Demo",
+      "title_zh": "传统杖头木偶：操偶师演示",
+      "duration": "1:18",
+      "orientation": "landscape",
+      "poster": "assets/images/shanhai-kit/video-posters/rod-demo.webp?v=2",
+      "local": "assets/videos/shanhai/_full/rod-demo.mp4?v=2"
+    }
+  ],
+  "press": [
+    {
+      "stage": "reviews",
+      "pub_en": "People’s Daily · Supplement, p. 20",
+      "pub_zh": "人民日报 · 第20版副刊",
+      "date_en": "3 Nov 2026",
+      "date_zh": "2026年11月3日",
+      "title_en": "A World at the Fingertips: The Possibilities of Puppetry",
+      "title_zh": "小偶戏“指掌”大乾坤",
+      "summary_en": "Singles out Dream of the Colossus as a national showcase benchmark for all ages that reframes ancient myth through science fiction and explores cooperation, responsibility, and coexistence with nature.",
+      "summary_zh": "陈迎宪以全国木偶皮影艺术精品展演为切入点，讨论传统偶戏如何拓宽题材与受众。文章将《山海经·巨灵之梦》列为面向全年龄观众的案例，指出它用科幻叙事重述古典神话，并探讨协作、责任与人与自然共生。",
+      "quote_en": "The production draws on an ancient classic and incorporates modern science-fiction storytelling.",
+      "quote_zh": "作品从上古典籍取材，融合现代科幻叙事",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Ffun.youth.cn%2Fgnzx%2F202611%2Ft20261103_16946203.htm",
+      "url_zh": "https://paper.people.com.cn/rmrb/pc/content/202611/03/content_30189097.html"
+    },
+    {
+      "stage": "shanghai",
+      "pub_en": "China News Service",
+      "pub_zh": "中国新闻网",
+      "date_en": "1 Jun 2026",
+      "date_zh": "2026年6月1日",
+      "title_en": "A Mythic Dream by the Huangpu: Yangzhou Puppetry Brings Shan Hai Jing to Life",
+      "title_zh": "黄浦江畔的神话之梦：扬州木偶以创新点亮《山海经》",
+      "summary_en": "Covers the two Shanghai premiere performances at North Bund AIA Grand Theatre (30–31 May). Institute Director Hu Zhan discusses reaching younger audiences via contemporary storytelling and modern stage technology.",
+      "summary_zh": "报道回顾了5月30日至31日在上海北外滩友邦大剧院举行的两场首演。扬州市木偶研究所所长胡展在采访中谈到如何以当代叙事吸引年轻观众，以及运用舞台科技拓展传统木偶表演的尝试。",
+      "quote_en": "Yinglong spreads its wings and the nine-tailed fox dances.",
+      "quote_zh": "让应龙展翼、九尾狐起舞",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.chinanews.com.cn%2Fcul%2F2026%2F06-01%2F10632173.shtml",
+      "url_zh": "https://www.chinanews.com.cn/cul/2026/06-01/10632173.shtml"
+    },
+    {
+      "stage": "shanghai",
+      "pub_en": "Shanghai Observer",
+      "pub_zh": "上观新闻",
+      "date_en": "23 May 2026",
+      "date_zh": "2026年5月23日",
+      "title_en": "A Six-Metre Puppet Comes to Life: Dream of the Colossus Arrives in Shanghai",
+      "title_zh": "6米巨偶“活”了！《山海经·巨灵之梦》即将登陆北外滩",
+      "summary_en": "Profiles how multiple master puppeteers work in concert to animate the six-metre Colossus, blending intangible-heritage Yangzhou rod puppetry, mechanical rigs, and multimedia.",
+      "summary_zh": "龚乐在上海演出前介绍了由多名操偶师共同操控的六米巨灵，以及杖头木偶、机械装置和多媒体如何共同塑造舞台。",
+      "quote_en": "Expressive down to each breath and each finger joint.",
+      "quote_zh": "从呼吸到指节都细腻灵动",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.shobserver.com%2Fsgh%2Fdetail%3Fid%3D1754309",
+      "url_zh": "https://www.shobserver.com/sgh/detail?id=1754309"
+    },
+    {
+      "stage": "reviews",
+      "pub_en": "Yangtse Evening Post · Ziniu News",
+      "pub_zh": "扬子晚报 · 紫牛新闻",
+      "date_en": "20 Oct 2026",
+      "date_zh": "2026年10月20日",
+      "title_en": "A Six-Metre Colossus Awakens: Heritage Puppetry Brings a Mythic World to the Stage",
+      "title_zh": "紫牛评紫金｜六米高“巨灵”苏醒，神兽走上木偶舞台，《山海经·巨灵之梦》以非遗技艺打造奇幻世界",
+      "summary_en": "Reviewing the 2026 Zijin Cultural and Arts Festival run in Dongtai, highlights the seamless choreography animating the six-metre Colossus alongside rod puppetry and multimedia lighting.",
+      "summary_zh": "张岑晏评述了该剧在紫金文化艺术节东台站的演出。评论聚焦六米巨偶如何由多位操偶师协同驱动，以及扬州杖头木偶、机械装置和多媒体光影如何共同建构舞台上的神话世界。",
+      "quote_en": "Even small puppets can play out the vastness of heaven and earth.",
+      "quote_zh": "木偶虽小，亦能演绎天地之大。",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.yangtse.com%2Fnews%2Fwy%2F202610%2Ft20261020_404397.html",
+      "url_zh": "https://www.yangtse.com/news/wy/202610/t20261020_404397.html"
+    },
+    {
+      "stage": "beijing",
+      "pub_en": "Beijing Daily",
+      "pub_zh": "北京日报客户端",
+      "date_en": "7 Jul 2026",
+      "date_zh": "2026年7月7日",
+      "title_en": "Five Leading Troupes to Give Ten Performances at Beijing’s National Puppetry Showcase",
+      "title_zh": "全国五大顶尖院团上演10场非遗大戏，木偶皮影精品展演登台顺义大剧院",
+      "summary_en": "Previews the inaugural national puppetry and shadow theatre showcase at Shunyi Grand Theatre featuring five leading companies nationwide, spotlighting Dream of the Colossus (1–2 Aug).",
+      "summary_zh": "韩轩介绍了顺义大剧院7月至8月举办的首届“百域偶韵·艺联万方”木偶皮影精品展演。展演由五家院团带来五部作品、共十场演出，扬州市木偶研究所的《山海经·巨灵之梦》排定于8月1日至2日登台。",
+      "quote_en": "A story about a young hero who joins four mythical creatures to mend a rift in the sky.",
+      "quote_zh": "少年携手四大神兽修补天裂的故事",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fxinwen.bjd.com.cn%2Fcontent%2Fs6a4cd4cce4b03fa51a810609.html",
+      "url_zh": "https://xinwen.bjd.com.cn/content/s6a4cd4cce4b03fa51a810609.html"
+    },
+    {
+      "stage": "beijing",
+      "pub_en": "Yangzhou Daily / Yangzhou Net",
+      "pub_zh": "扬州日报 · 扬州网",
+      "date_en": "2 Aug 2026",
+      "date_zh": "2026年8月2日",
+      "title_en": "Yangzhou’s Original Puppet Production Dream of the Colossus Takes the Capital Stage",
+      "title_zh": "扬州木偶携原创力作《山海经·巨灵之梦》闪耀首都舞台",
+      "summary_en": "Covers the full-house Beijing showcase on 1 August, detailing the touring crew’s set installation, lighting focus, and technical rehearsal process alongside themes of nature and coexistence.",
+      "summary_zh": "报道回顾了8月1日座无虚席的北京顺义场。扬州市木偶研究所副所长梁苏荣介绍了团队提前到京搭台、调光和排练的过程，文章也谈到作品对自然与共生的关注。",
+      "quote_en": "Respect for nature, coexistence and staying true to oneself.",
+      "quote_zh": "敬畏自然、万物共生、坚守本心",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Ffinance.sina.com.cn%2Froll%2F2026-08-02%2Fdoc-inikwqpk9927547.shtml",
+      "url_zh": "https://finance.sina.com.cn/roll/2026-08-02/doc-inikwqpk9927547.shtml"
+    },
+    {
+      "stage": "yangzhou",
+      "pub_en": "China National Tourist Office in Singapore",
+      "pub_zh": "中国驻新加坡旅游办事处",
+      "date_en": "13 Mar 2026",
+      "date_zh": "2026年3月13日",
+      "title_en": "A Five-Metre Giant Bursts Through the Curtain: Yangzhou Puppetry Reimagines Shan Hai Jing",
+      "title_zh": "流行前沿｜5米巨灵破幕而出！江苏扬州木偶剧解锁《山海经》奇幻新玩法",
+      "summary_en": "International tourism bureau feature covering the 28 Feb Yangzhou Canal Grand Theatre preview, highlighting the 10-metre-wide Colossus, rotating scenery, projections, and auditorium interaction.",
+      "summary_zh": "扬州市木偶研究所于2月28日在扬州运河大剧院试演该剧。报道介绍了试演中高5米、宽10米的巨灵木偶，以及旋转布景和延伸至观众席的投影与操偶表演。",
+      "quote_en": "Breaks down the barrier between stage and audience.",
+      "quote_zh": "打破舞台与观众的边界",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.cnto.com.sg%2F%25E6%25B5%2581%25E8%25A1%258C%25E5%2589%258D%25E6%25B2%25BF%25EF%25BD%259C5%25E7%25B1%25B3%25E5%25B7%25A8%25E7%2581%25B5%25E7%25A0%25B4%25E5%25B9%2595%25E8%2580%258C%25E5%2587%25BA%25EF%25BC%2581%25E6%25B1%259F%25E8%258B%258F%25E6%2589%25AC%25E5%25B7%259E%25E6%259C%25A8%25E5%2581%25B6%25E5%2589%25A7%25E8%25A7%25A3%25E9%2594%2581%2F",
+      "url_zh": "https://www.cnto.com.sg/%E6%B5%81%E8%A1%8C%E5%89%8D%E6%B2%BF%EF%BD%9C5%E7%B1%B3%E5%B7%A8%E7%81%B5%E7%A0%B4%E5%B9%95%E8%80%8C%E5%87%BA%EF%BC%81%E6%B1%9F%E8%8B%8F%E6%89%AC%E5%B7%9E%E6%9C%A8%E5%81%B6%E5%89%A7%E8%A7%A3%E9%94%81/"
+    },
+    {
+      "stage": "beijing",
+      "pub_en": "Sohu Culture",
+      "pub_zh": "搜狐文化",
+      "date_en": "3 Aug 2026",
+      "date_zh": "2026年8月3日",
+      "title_en": "An Ancient Myth Reborn: An Immersive Giant-Puppet Adventure Arrives in Beijing",
+      "title_zh": "千年神话破界重生，沉浸式巨偶奇遇记八月登陆京城",
+      "summary_en": "Traces the production from Shanghai to Beijing and details how rod puppets, marionettes, body puppets, and stilt artists combine with projection and stage machinery.",
+      "summary_zh": "文章回顾了剧目从上海到北京的演出，并介绍了设在2080年的故事。报道描述杖头木偶、提线木偶、连体木偶和高跷表演怎样与投影及机械装置共同呈现山海世界。",
+      "quote_en": "Heritage craft meets stage technology.",
+      "quote_zh": "非遗技艺融汇科技",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.sohu.com%2Fa%2F1058190527_120120968",
+      "url_zh": "https://www.sohu.com/a/1058190527_120120968"
+    },
+    {
+      "stage": "reviews",
+      "pub_en": "Dongtai Daily",
+      "pub_zh": "东台日报",
+      "date_en": "5 Nov 2026",
+      "date_zh": "2026年11月5日",
+      "title_en": "Heritage Puppetry Retells Ancient Myths as Dream of the Colossus Comes to Dongtai",
+      "title_zh": "非遗木偶演绎上古神话——《山海经·巨灵之梦》亮相东台",
+      "summary_en": "Covers the Wang Kun Grand Theatre run, interviewing performer Qin Zhenyu on how six to eight puppeteers coordinate the 6×10m Colossus alongside audience reflections.",
+      "summary_zh": "报道记录了该剧在东台王昆大剧院的演出，并采访了青年演员秦振宇和现场观众。秦振宇谈到六米高、十米宽的巨偶需要六至八人配合操控，观众则分享了他们对舞台效果和少年成长故事的感受。",
+      "quote_en": "The Colossus puppet needs six to eight operators working together.",
+      "quote_zh": "巨灵木偶需要6到8人协同操控",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.dongtai.gov.cn%2Fart%2F2026%2F11%2F5%2Fart_7763_4465398.html",
+      "url_zh": "https://www.dongtai.gov.cn/art/2026/11/5/art_7763_4465398.html"
+    }
+  ]
+}

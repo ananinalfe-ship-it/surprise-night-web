@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects — https://developers.cloudflare.com/pages/configuration/redirects/
+# Format: <source> <destination> <status>. First match wins; sources match the path only.
+# Query strings are allowed in destinations. These paths do not overlap Pages Functions (/api/*)
+# and the targets are served by Pages' extensionless "pretty URL" handling of project-shanhai.html.
+/shanhai     /project-shanhai?lang=en 302
+/colossus    /project-shanhai?lang=en 302
+/shanhai-zh  /project-shanhai?lang=zh 302

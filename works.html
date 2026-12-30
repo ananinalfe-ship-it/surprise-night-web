@@ -151,8 +151,11 @@ body.cursor-active .cursor-glow { opacity: 0.45; }
   pointer-events: none;
 }
 .nav__brand-cn, .nav__brand-en { display: none; }
-.nav__links { display: flex; align-items: center; gap: 38px; flex-wrap: wrap; }
+.nav__links { display: flex; align-items: center; gap: 38px; flex-wrap: nowrap; flex-shrink: 0; }
+/* 宽屏：品牌区至少容纳 252px 的 logo；放不下时切换为汉堡菜单（≤1080px） */
+@media (min-width: 1081px) { .nav__brand { min-width: 260px; } }
 .nav__link {
+  white-space: nowrap;
   font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
   font-family: var(--display); font-weight: 500;
   position: relative; padding: 8px 0;
@@ -702,7 +705,7 @@ body[data-view="timeline"] .timeline { display: block; }
 .nav.nav--open .nav__burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
 .nav.nav--open .nav__burger span:nth-child(2) { opacity: 0; }
 .nav.nav--open .nav__burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav__burger { display: flex; }
   .nav__links {
     display: flex !important;

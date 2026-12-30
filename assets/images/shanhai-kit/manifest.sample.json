@@ -1,0 +1,322 @@
+{
+  "_comment": "Fallback/sample manifest used only if manifest.json is missing. Uses existing gallery images.",
+  "stills": [
+    {
+      "src": "assets/images/gallery/shanhai/R0000144-1c7315b0-2508-450b-b6c6-9e7ed2854271.webp",
+      "sm": "assets/images/gallery/shanhai/R0000144-1c7315b0-2508-450b-b6c6-9e7ed2854271.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Production still",
+      "alt_zh": "现场剧照"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/R0000084-1814026a-8e01-4273-ae15-c1d35d3d9bfd.webp",
+      "sm": "assets/images/gallery/shanhai/R0000084-1814026a-8e01-4273-ae15-c1d35d3d9bfd.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Production still",
+      "alt_zh": "现场剧照"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/ZDC_6457-6d2c03de-c16a-4f3f-be8c-613ff634b51a.webp",
+      "sm": "assets/images/gallery/shanhai/ZDC_6457-6d2c03de-c16a-4f3f-be8c-613ff634b51a.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Production still",
+      "alt_zh": "现场剧照"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/ZDC_6636-0b1fb4d6-a2ca-4426-8a95-85ed9fee393d.webp",
+      "sm": "assets/images/gallery/shanhai/ZDC_6636-0b1fb4d6-a2ca-4426-8a95-85ed9fee393d.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Production still",
+      "alt_zh": "现场剧照"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/R0000061-17f2f94e-e984-4fb2-8cd3-b1fc625f3cce.webp",
+      "sm": "assets/images/gallery/shanhai/R0000061-17f2f94e-e984-4fb2-8cd3-b1fc625f3cce.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Production still",
+      "alt_zh": "现场剧照"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/ZDC_6992-898ff248-844e-4cc3-8edf-48eeb2386861.webp",
+      "sm": "assets/images/gallery/shanhai/ZDC_6992-898ff248-844e-4cc3-8edf-48eeb2386861.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Production still",
+      "alt_zh": "现场剧照"
+    }
+  ],
+  "backstage": [
+    {
+      "src": "assets/images/gallery/shanhai/R0000144-1c7315b0-2508-450b-b6c6-9e7ed2854271.webp",
+      "sm": "assets/images/gallery/shanhai/R0000144-1c7315b0-2508-450b-b6c6-9e7ed2854271.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Backstage (sample)",
+      "alt_zh": "幕后（示例）",
+      "category": "load-in"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/R0000084-1814026a-8e01-4273-ae15-c1d35d3d9bfd.webp",
+      "sm": "assets/images/gallery/shanhai/R0000084-1814026a-8e01-4273-ae15-c1d35d3d9bfd.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Backstage (sample)",
+      "alt_zh": "幕后（示例）",
+      "category": "wings"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/ZDC_6457-6d2c03de-c16a-4f3f-be8c-613ff634b51a.webp",
+      "sm": "assets/images/gallery/shanhai/ZDC_6457-6d2c03de-c16a-4f3f-be8c-613ff634b51a.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Backstage (sample)",
+      "alt_zh": "幕后（示例）",
+      "category": "gear"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/ZDC_6636-0b1fb4d6-a2ca-4426-8a95-85ed9fee393d.webp",
+      "sm": "assets/images/gallery/shanhai/ZDC_6636-0b1fb4d6-a2ca-4426-8a95-85ed9fee393d.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Backstage (sample)",
+      "alt_zh": "幕后（示例）",
+      "category": "puppets"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/R0000061-17f2f94e-e984-4fb2-8cd3-b1fc625f3cce.webp",
+      "sm": "assets/images/gallery/shanhai/R0000061-17f2f94e-e984-4fb2-8cd3-b1fc625f3cce.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Backstage (sample)",
+      "alt_zh": "幕后（示例）",
+      "category": "rehearsal"
+    },
+    {
+      "src": "assets/images/gallery/shanhai/ZDC_6992-898ff248-844e-4cc3-8edf-48eeb2386861.webp",
+      "sm": "assets/images/gallery/shanhai/ZDC_6992-898ff248-844e-4cc3-8edf-48eeb2386861.webp",
+      "w": 1024,
+      "h": 682,
+      "alt_en": "Backstage (sample)",
+      "alt_zh": "幕后（示例）",
+      "category": "puppets"
+    }
+  ],
+  "posters": [
+    {
+      "preview": "assets/images/gallery/shanhai/ZDC_6010-ac7a7b89-9984-4c3c-9b30-7fe0e781a4a3.webp",
+      "hires": "assets/images/gallery/shanhai/ZDC_6010-ac7a7b89-9984-4c3c-9b30-7fe0e781a4a3.png",
+      "w": 1024,
+      "h": 682,
+      "title_en": "Sample poster",
+      "title_zh": "示例海报"
+    }
+  ],
+  "brochure": [
+    {
+      "src": "assets/images/gallery/shanhai/R0000144-1c7315b0-2508-450b-b6c6-9e7ed2854271.webp",
+      "w": 1024,
+      "h": 682
+    },
+    {
+      "src": "assets/images/gallery/shanhai/R0000084-1814026a-8e01-4273-ae15-c1d35d3d9bfd.webp",
+      "w": 1024,
+      "h": 682
+    },
+    {
+      "src": "assets/images/gallery/shanhai/ZDC_6457-6d2c03de-c16a-4f3f-be8c-613ff634b51a.webp",
+      "w": 1024,
+      "h": 682
+    }
+  ],
+  "awards": [],
+  "loops": [],
+  "videos": [
+    {
+      "id": "trailer-en",
+      "title_en": "Official Trailer (English)",
+      "title_zh": "官方宣传片（英文版）",
+      "duration": "3:06",
+      "orientation": "landscape",
+      "poster": "assets/images/gallery/shanhai/R0000084-1814026a-8e01-4273-ae15-c1d35d3d9bfd.webp",
+      "local": "assets/videos/shanhai/_full/trailer-en.mp4?v=2"
+    },
+    {
+      "id": "backstage-reel",
+      "title_en": "Backstage Reel: Load-in to Tech Rehearsal",
+      "title_zh": "幕后花絮：从装台到技术合成",
+      "duration": "3:28",
+      "orientation": "landscape",
+      "poster": "assets/images/shanhai-kit/video-posters/backstage-reel.webp",
+      "local": "assets/videos/shanhai/_full/backstage-reel.mp4?v=2"
+    },
+    {
+      "id": "mecha-suit-up",
+      "title_en": "Wearable Mecha: Backstage Suit-Up",
+      "title_zh": "可穿戴机甲：后台穿戴全过程",
+      "duration": "5:55",
+      "orientation": "portrait",
+      "poster": "assets/images/shanhai-kit/video-posters/mecha-suit-up.webp",
+      "local": "assets/videos/shanhai/_full/mecha-suit-up.mp4?v=2"
+    },
+    {
+      "id": "fox-demo",
+      "title_en": "Nine-Tailed Fox: Puppeteer Demo",
+      "title_zh": "九尾狐：操偶师近距离演示",
+      "duration": "1:45",
+      "orientation": "landscape",
+      "poster": "assets/images/shanhai-kit/video-posters/fox-demo.webp?v=2",
+      "local": "assets/videos/shanhai/_full/fox-demo.mp4?v=2"
+    },
+    {
+      "id": "rod-demo",
+      "title_en": "Traditional Rod Puppet: Puppeteer Demo",
+      "title_zh": "传统杖头木偶：操偶师演示",
+      "duration": "1:18",
+      "orientation": "landscape",
+      "poster": "assets/images/shanhai-kit/video-posters/rod-demo.webp?v=2",
+      "local": "assets/videos/shanhai/_full/rod-demo.mp4?v=2"
+    }
+  ],
+  "press": [
+    {
+      "stage": "reviews",
+      "pub_en": "People’s Daily · Supplement, p. 20",
+      "pub_zh": "人民日报 · 第20版副刊",
+      "date_en": "3 Nov 2026",
+      "date_zh": "2026年11月3日",
+      "title_en": "A World at the Fingertips: The Possibilities of Puppetry",
+      "title_zh": "小偶戏“指掌”大乾坤",
+      "summary_en": "Singles out Dream of the Colossus as a national showcase benchmark for all ages that reframes ancient myth through science fiction and explores cooperation, responsibility, and coexistence with nature.",
+      "summary_zh": "陈迎宪以全国木偶皮影艺术精品展演为切入点，讨论传统偶戏如何拓宽题材与受众。文章将《山海经·巨灵之梦》列为面向全年龄观众的案例，指出它用科幻叙事重述古典神话，并探讨协作、责任与人与自然共生。",
+      "quote_en": "The production draws on an ancient classic and incorporates modern science-fiction storytelling.",
+      "quote_zh": "作品从上古典籍取材，融合现代科幻叙事",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Ffun.youth.cn%2Fgnzx%2F202611%2Ft20261103_16946203.htm",
+      "url_zh": "https://paper.people.com.cn/rmrb/pc/content/202611/03/content_30189097.html"
+    },
+    {
+      "stage": "shanghai",
+      "pub_en": "China News Service",
+      "pub_zh": "中国新闻网",
+      "date_en": "1 Jun 2026",
+      "date_zh": "2026年6月1日",
+      "title_en": "A Mythic Dream by the Huangpu: Yangzhou Puppetry Brings Shan Hai Jing to Life",
+      "title_zh": "黄浦江畔的神话之梦：扬州木偶以创新点亮《山海经》",
+      "summary_en": "Covers the two Shanghai premiere performances at North Bund AIA Grand Theatre (30–31 May). Institute Director Hu Zhan discusses reaching younger audiences via contemporary storytelling and modern stage technology.",
+      "summary_zh": "报道回顾了5月30日至31日在上海北外滩友邦大剧院举行的两场首演。扬州市木偶研究所所长胡展在采访中谈到如何以当代叙事吸引年轻观众，以及运用舞台科技拓展传统木偶表演的尝试。",
+      "quote_en": "Yinglong spreads its wings and the nine-tailed fox dances.",
+      "quote_zh": "让应龙展翼、九尾狐起舞",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.chinanews.com.cn%2Fcul%2F2026%2F06-01%2F10632173.shtml",
+      "url_zh": "https://www.chinanews.com.cn/cul/2026/06-01/10632173.shtml"
+    },
+    {
+      "stage": "shanghai",
+      "pub_en": "Shanghai Observer",
+      "pub_zh": "上观新闻",
+      "date_en": "23 May 2026",
+      "date_zh": "2026年5月23日",
+      "title_en": "A Six-Metre Puppet Comes to Life: Dream of the Colossus Arrives in Shanghai",
+      "title_zh": "6米巨偶“活”了！《山海经·巨灵之梦》即将登陆北外滩",
+      "summary_en": "Profiles how multiple master puppeteers work in concert to animate the six-metre Colossus, blending intangible-heritage Yangzhou rod puppetry, mechanical rigs, and multimedia.",
+      "summary_zh": "龚乐在上海演出前介绍了由多名操偶师共同操控的六米巨灵，以及杖头木偶、机械装置和多媒体如何共同塑造舞台。",
+      "quote_en": "Expressive down to each breath and each finger joint.",
+      "quote_zh": "从呼吸到指节都细腻灵动",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.shobserver.com%2Fsgh%2Fdetail%3Fid%3D1754309",
+      "url_zh": "https://www.shobserver.com/sgh/detail?id=1754309"
+    },
+    {
+      "stage": "reviews",
+      "pub_en": "Yangtse Evening Post · Ziniu News",
+      "pub_zh": "扬子晚报 · 紫牛新闻",
+      "date_en": "20 Oct 2026",
+      "date_zh": "2026年10月20日",
+      "title_en": "A Six-Metre Colossus Awakens: Heritage Puppetry Brings a Mythic World to the Stage",
+      "title_zh": "紫牛评紫金｜六米高“巨灵”苏醒，神兽走上木偶舞台，《山海经·巨灵之梦》以非遗技艺打造奇幻世界",
+      "summary_en": "Reviewing the 2026 Zijin Cultural and Arts Festival run in Dongtai, highlights the seamless choreography animating the six-metre Colossus alongside rod puppetry and multimedia lighting.",
+      "summary_zh": "张岑晏评述了该剧在紫金文化艺术节东台站的演出。评论聚焦六米巨偶如何由多位操偶师协同驱动，以及扬州杖头木偶、机械装置和多媒体光影如何共同建构舞台上的神话世界。",
+      "quote_en": "Even small puppets can play out the vastness of heaven and earth.",
+      "quote_zh": "木偶虽小，亦能演绎天地之大。",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.yangtse.com%2Fnews%2Fwy%2F202610%2Ft20261020_404397.html",
+      "url_zh": "https://www.yangtse.com/news/wy/202610/t20261020_404397.html"
+    },
+    {
+      "stage": "beijing",
+      "pub_en": "Beijing Daily",
+      "pub_zh": "北京日报客户端",
+      "date_en": "7 Jul 2026",
+      "date_zh": "2026年7月7日",
+      "title_en": "Five Leading Troupes to Give Ten Performances at Beijing’s National Puppetry Showcase",
+      "title_zh": "全国五大顶尖院团上演10场非遗大戏，木偶皮影精品展演登台顺义大剧院",
+      "summary_en": "Previews the inaugural national puppetry and shadow theatre showcase at Shunyi Grand Theatre featuring five leading companies nationwide, spotlighting Dream of the Colossus (1–2 Aug).",
+      "summary_zh": "韩轩介绍了顺义大剧院7月至8月举办的首届“百域偶韵·艺联万方”木偶皮影精品展演。展演由五家院团带来五部作品、共十场演出，扬州市木偶研究所的《山海经·巨灵之梦》排定于8月1日至2日登台。",
+      "quote_en": "A story about a young hero who joins four mythical creatures to mend a rift in the sky.",
+      "quote_zh": "少年携手四大神兽修补天裂的故事",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fxinwen.bjd.com.cn%2Fcontent%2Fs6a4cd4cce4b03fa51a810609.html",
+      "url_zh": "https://xinwen.bjd.com.cn/content/s6a4cd4cce4b03fa51a810609.html"
+    },
+    {
+      "stage": "beijing",
+      "pub_en": "Yangzhou Daily / Yangzhou Net",
+      "pub_zh": "扬州日报 · 扬州网",
+      "date_en": "2 Aug 2026",
+      "date_zh": "2026年8月2日",
+      "title_en": "Yangzhou’s Original Puppet Production Dream of the Colossus Takes the Capital Stage",
+      "title_zh": "扬州木偶携原创力作《山海经·巨灵之梦》闪耀首都舞台",
+      "summary_en": "Covers the full-house Beijing showcase on 1 August, detailing the touring crew’s set installation, lighting focus, and technical rehearsal process alongside themes of nature and coexistence.",
+      "summary_zh": "报道回顾了8月1日座无虚席的北京顺义场。扬州市木偶研究所副所长梁苏荣介绍了团队提前到京搭台、调光和排练的过程，文章也谈到作品对自然与共生的关注。",
+      "quote_en": "Respect for nature, coexistence and staying true to oneself.",
+      "quote_zh": "敬畏自然、万物共生、坚守本心",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Ffinance.sina.com.cn%2Froll%2F2026-08-02%2Fdoc-inikwqpk9927547.shtml",
+      "url_zh": "https://finance.sina.com.cn/roll/2026-08-02/doc-inikwqpk9927547.shtml"
+    },
+    {
+      "stage": "yangzhou",
+      "pub_en": "China National Tourist Office in Singapore",
+      "pub_zh": "中国驻新加坡旅游办事处",
+      "date_en": "13 Mar 2026",
+      "date_zh": "2026年3月13日",
+      "title_en": "A Five-Metre Giant Bursts Through the Curtain: Yangzhou Puppetry Reimagines Shan Hai Jing",
+      "title_zh": "流行前沿｜5米巨灵破幕而出！江苏扬州木偶剧解锁《山海经》奇幻新玩法",
+      "summary_en": "International tourism bureau feature covering the 28 Feb Yangzhou Canal Grand Theatre preview, highlighting the 10-metre-wide Colossus, rotating scenery, projections, and auditorium interaction.",
+      "summary_zh": "扬州市木偶研究所于2月28日在扬州运河大剧院试演该剧。报道介绍了试演中高5米、宽10米的巨灵木偶，以及旋转布景和延伸至观众席的投影与操偶表演。",
+      "quote_en": "Breaks down the barrier between stage and audience.",
+      "quote_zh": "打破舞台与观众的边界",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.cnto.com.sg%2F%25E6%25B5%2581%25E8%25A1%258C%25E5%2589%258D%25E6%25B2%25BF%25EF%25BD%259C5%25E7%25B1%25B3%25E5%25B7%25A8%25E7%2581%25B5%25E7%25A0%25B4%25E5%25B9%2595%25E8%2580%258C%25E5%2587%25BA%25EF%25BC%2581%25E6%25B1%259F%25E8%258B%258F%25E6%2589%25AC%25E5%25B7%259E%25E6%259C%25A8%25E5%2581%25B6%25E5%2589%25A7%25E8%25A7%25A3%25E9%2594%2581%2F",
+      "url_zh": "https://www.cnto.com.sg/%E6%B5%81%E8%A1%8C%E5%89%8D%E6%B2%BF%EF%BD%9C5%E7%B1%B3%E5%B7%A8%E7%81%B5%E7%A0%B4%E5%B9%95%E8%80%8C%E5%87%BA%EF%BC%81%E6%B1%9F%E8%8B%8F%E6%89%AC%E5%B7%9E%E6%9C%A8%E5%81%B6%E5%89%A7%E8%A7%A3%E9%94%81/"
+    },
+    {
+      "stage": "beijing",
+      "pub_en": "Sohu Culture",
+      "pub_zh": "搜狐文化",
+      "date_en": "3 Aug 2026",
+      "date_zh": "2026年8月3日",
+      "title_en": "An Ancient Myth Reborn: An Immersive Giant-Puppet Adventure Arrives in Beijing",
+      "title_zh": "千年神话破界重生，沉浸式巨偶奇遇记八月登陆京城",
+      "summary_en": "Traces the production from Shanghai to Beijing and details how rod puppets, marionettes, body puppets, and stilt artists combine with projection and stage machinery.",
+      "summary_zh": "文章回顾了剧目从上海到北京的演出，并介绍了设在2080年的故事。报道描述杖头木偶、提线木偶、连体木偶和高跷表演怎样与投影及机械装置共同呈现山海世界。",
+      "quote_en": "Heritage craft meets stage technology.",
+      "quote_zh": "非遗技艺融汇科技",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.sohu.com%2Fa%2F1058190527_120120968",
+      "url_zh": "https://www.sohu.com/a/1058190527_120120968"
+    },
+    {
+      "stage": "reviews",
+      "pub_en": "Dongtai Daily",
+      "pub_zh": "东台日报",
+      "date_en": "5 Nov 2026",
+      "date_zh": "2026年11月5日",
+      "title_en": "Heritage Puppetry Retells Ancient Myths as Dream of the Colossus Comes to Dongtai",
+      "title_zh": "非遗木偶演绎上古神话——《山海经·巨灵之梦》亮相东台",
+      "summary_en": "Covers the Wang Kun Grand Theatre run, interviewing performer Qin Zhenyu on how six to eight puppeteers coordinate the 6×10m Colossus alongside audience reflections.",
+      "summary_zh": "报道记录了该剧在东台王昆大剧院的演出，并采访了青年演员秦振宇和现场观众。秦振宇谈到六米高、十米宽的巨偶需要六至八人配合操控，观众则分享了他们对舞台效果和少年成长故事的感受。",
+      "quote_en": "The Colossus puppet needs six to eight operators working together.",
+      "quote_zh": "巨灵木偶需要6到8人协同操控",
+      "url_en": "https://translate.google.com/translate?sl=zh-CN&tl=en&u=https%3A%2F%2Fwww.dongtai.gov.cn%2Fart%2F2026%2F11%2F5%2Fart_7763_4465398.html",
+      "url_zh": "https://www.dongtai.gov.cn/art/2026/11/5/art_7763_4465398.html"
+    }
+  ]
+}
