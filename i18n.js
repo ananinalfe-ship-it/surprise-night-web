@@ -28,7 +28,10 @@
   }
 
   // 直接把 data-lang 属性尽早设到 <html> 上，避免 FOUC
-  const currentLang = detectLang();
+  let currentLang = detectLang();
+  // A self-contained page can include its translations and this script at the end of <body>.
+  const pageLocales = document.getElementById('sn-page-locales');
+  const bundled = pageLocales && JSON.parse(pageLocales.textContent);
   document.documentElement.setAttribute('data-lang', currentLang);
   document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
   // URL 中显式指定的语言也记住（之后进入不带参数的页面时保持一致）
@@ -131,11 +134,26 @@
   async function setLang(lang) {
     if (!LANGS.includes(lang) || lang === currentLang) return;
     try { localStorage.setItem(STORAGE_KEY, lang); } catch(e) {}
-    localizeLinks(lang);
-    // 简化：刷新页面重新应用（保留现有 URL 参数，只换 lang）
     const url = new URL(location.href);
     url.searchParams.set('lang', lang);
-    location.href = url.toString();
+    if (!bundled) {
+      localizeLinks(lang);
+      location.href = url.toString();
+      return;
+    }
+
+    // Keep the kit, media and scroll position in place, including inside QR scanners.
+    currentLang = lang;
+    dict = bundled[lang];
+    Object.assign(window.__i18n, { lang, dict });
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    apply(dict);
+    updateLangButtons(lang);
+    localizeLinks(lang);
+    // Some embedded browsers disallow updating history. The language should still change.
+    try { history.replaceState(history.state, '', url.href); } catch (_) {}
+    document.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang, dict } }));
   }
 
   // 给语言按钮绑定：兼容 .nav__lang button 和 [data-set-lang]
@@ -148,7 +166,7 @@
 
   // DOM ready 帮助函数（兼容 await fetch 之后 DOMContentLoaded 已触发的情况）
   function onReady(fn) {
-    if (document.readyState === 'loading') {
+    if (!bundled && document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', fn, { once: true });
     } else {
       fn();
@@ -215,7 +233,7 @@
 
   // 初始化：加载 dict 并应用
   (async () => {
-    dict = await loadDict(currentLang);
+    dict = bundled ? bundled[currentLang] : await loadDict(currentLang);
     window.__i18n = { lang: currentLang, dict, apply: () => apply(dict), setLang, localizeLinks: (root) => localizeLinks(currentLang, root) };
     onReady(() => {
       apply(dict);
